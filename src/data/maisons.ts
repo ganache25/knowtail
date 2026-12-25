@@ -275,28 +275,3 @@ export const MAISONS: Record<string, Maison[]> = {
     m('O.P. Anderson', 'Göteborg', 'Scandinavie', 57.71, 11.97, '1891', 'L’aquavit suédoise classique : carvi, anis et fenouil.'),
   ],
 };
-
-/** Autres marques de référence, au-delà des maisons placées sur la carte. */
-export const MARQUES: Record<string, string[]> = {
-  gin: ['Roku', 'Nikka Coffey Gin', 'Aviation', 'Martin Miller’s', 'Brockmans', 'No. 3', 'Tanqueray No. Ten', 'Star of Bombay', 'Diplôme', 'Generous'],
-  vodka: ['Smirnoff', 'Cîroc', 'Tito’s', 'Beluga', 'Zubrowka Biała', 'Pyla', 'Fair', 'Reyka', 'Haku', 'Crystal Head'],
-  whisky: ['Chivas Regal', 'Ballantine’s', 'Dewar’s', 'Monkey Shoulder', 'Ardbeg', 'Bowmore', 'Oban', 'Dalmore', 'Aberlour', 'Redbreast', 'Tullamore D.E.W.', 'Wild Turkey', 'Four Roses', 'Bulleit', 'Rittenhouse', 'Nikka From the Barrel', 'Hibiki', 'Rozelieures'],
-  rhum: ['Trois Rivières', 'HSE', 'La Favorite', 'Dillon', 'Bologne', 'Longueteau', 'Plantation', 'Diplomático', 'Flor de Caña', 'Brugal', 'Barceló', 'Don Papa', 'Wray & Nephew', 'Gosling’s', 'Myers’s', 'Angostura', 'Charrette'],
-  cachaca: ['Sagatiba', 'Velho Barreiro', 'Novo Fogo', 'Avuá', 'Germana', 'Abelha'],
-  tequila: ['Olmeca', 'Espolòn', 'Cazadores', 'El Jimador', 'Casamigos', 'Clase Azul', 'Calle 23', 'Cascahuín', 'G4', '1800'],
-  mezcal: ['Vida', 'Montelobos', 'Ilegal', 'Alipús', 'Los Danzantes', 'Koch', 'Bozal', 'Derrumbes'],
-  cognac: ['Bache-Gabrielsen', 'Bisquit', 'Otard', 'Meukow', 'Tesseron', 'Paul Giraud', 'A.E. Dor', 'Merlet', 'Park', 'Hardy'],
-  armagnac: ['Dartigalongue', 'Larressingle', 'Clés des Ducs', 'Baron de Sigognac', 'Château de Pellehaut', 'Domaine d’Espérance', 'Marquis de Montesquiou'],
-  calvados: ['Busnel', 'Pierre Huet', 'Adrien Camut', 'Michel Huard', 'Daron', 'Avallen', 'Coquerel'],
-  pisco: ['Barsol', 'Portón', 'Macchu Pisco', 'Cuatro Gallos', 'Demonio de los Andes', 'Control C', 'Alto del Carmen', 'El Gobernador'],
-  'fruits-marcs': ['Metté', 'Windholtz', 'Devoille', 'Peureux', 'Morand', 'Rochelt', 'Reisetbauer', 'Berta', 'Marolo', 'Jacoulot'],
-  liqueurs: ['Merlet', 'Joseph Cartron', 'Briottet', 'Gabriel Boudier', 'Védrenne', 'St-Germain', 'Italicus', 'Kahlúa', 'Tia Maria', 'Baileys', 'Drambuie', 'Galliano', 'Frangelico', 'Pierre Ferrand Dry Curaçao', 'Mozart'],
-  amers: ['Cynar', 'Select', 'Ramazzotti', 'Lucano', 'Nonino Quintessentia', 'Braulio', 'Picon', 'Avèze', 'Bitter Truth', 'Fee Brothers', 'Regans’', 'Bob’s Bitters'],
-  anises: ['Pernod', 'Pastis 51', 'Casanis', 'Duval', 'La Fée', 'Vieux Pontarlier', 'La Clandestine', 'Ouzo 12', 'Yeni Rakı', 'Ksarak', 'Sambuca Molinari'],
-  vermouth: ['Mancino', 'Del Professore', 'La Quintinye', 'Routin', 'Belsazar', 'Lustau Vermut', 'Miró', 'Cocchi Americano', 'Riserva Carlo Alberto'],
-  'vins-mutes': ['Hidalgo La Gitana', 'Valdespino', 'Williams & Humbert', 'Fonseca', 'Niepoort', 'Dow’s', 'Warre’s', 'Henriques & Henriques', 'Pellegrino', 'Cazes', 'Pineau Château de Beaulon'],
-  effervescents: ['Laurent-Perrier', 'Perrier-Jouët', 'Billecart-Salmon', 'Deutz', 'Gosset', 'Charles Heidsieck', 'Lanson', 'Nicolas Feuillatte', 'Jacquesson', 'Bisol', 'Nino Franco', 'Ca’ del Bosco', 'Ferrari', 'Freixenet', 'Recaredo'],
-  'biere-cidre': ['Duvel', 'La Chouffe', 'Saison Dupont', 'Rodenbach', 'Boon', 'Paulaner', 'Schneider Weisse', 'Fuller’s', 'BrewDog', 'Sierra Nevada', 'Ninkasi', 'Gallia', 'Dupont', 'Bordelet', 'Val de Rance'],
-  sake: ['Kubota', 'Dewazakura', 'Tedorigawa', 'Masumi', 'Nanbu Bijin', 'Tatenokawa', 'Born', 'Jūyondai'],
-  'genievre-aquavit': ['Rutte', 'Zuidam', 'By the Dutch', 'Wees', 'Smeets', 'Brennivín', 'Lysholm', 'Skåne'],
-};

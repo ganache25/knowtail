@@ -44,8 +44,10 @@ function cadre(sites: Maison[]) {
   let y1 = Math.max(...sites.map((s) => s.lat));
   const lat0 = (y0 + y1) / 2;
   const k = Math.cos((lat0 * Math.PI) / 180); // un degré de longitude est plus court loin de l'équateur
-  let dy = Math.max(y1 - y0, 0.5) * 1.5;
-  let dx = Math.max((x1 - x0) * k, 0.5) * 1.5;
+  // Une maison isolée (ou deux voisines) : on élargit, sinon le cadre ne montrerait ni côte ni frontière.
+  const mini = sites.length < 3 ? 5 : 0.5;
+  let dy = Math.max(y1 - y0, mini) * 1.5;
+  let dx = Math.max((x1 - x0) * k, mini) * 1.5;
   if (dx / dy < L / H) dx = (dy * L) / H;
   else dy = (dx * H) / L;
   const cx = (x0 + x1) / 2;
@@ -66,7 +68,7 @@ function cadre(sites: Maison[]) {
 /** Écarte les repères qui se chevauchent (plusieurs maisons dans la même ville). */
 function espacer(points: { x: number; y: number }[], mini = 19) {
   const p = points.map((q) => ({ ...q }));
-  for (let tour = 0; tour < 40; tour++) {
+  for (let tour = 0; tour < 200; tour++) {
     let bouge = false;
     for (let i = 0; i < p.length; i++) {
       for (let j = i + 1; j < p.length; j++) {
@@ -87,9 +89,14 @@ function espacer(points: { x: number; y: number }[], mini = 19) {
         bouge = true;
       }
     }
+    // Bornes appliquées à chaque tour : deux repères poussés vers un bord continuent de s'écarter.
+    for (const q of p) {
+      q.x = Math.min(L - 11, Math.max(11, q.x));
+      q.y = Math.min(H - 11, Math.max(11, q.y));
+    }
     if (!bouge) break;
   }
-  return p.map((q) => ({ x: Math.min(L - 11, Math.max(11, q.x)), y: Math.min(H - 11, Math.max(11, q.y)) }));
+  return p;
 }
 
 export function CarteMaisons({ maisons }: { maisons: Maison[] }) {
@@ -166,6 +173,10 @@ export function CarteMaisons({ maisons }: { maisons: Maison[] }) {
   }, [sites]);
 
   const actif = sites[choix] ?? sites[0];
+  const choisir = (k: number) => {
+    vibrer();
+    setChoix(k);
+  };
 
   return (
     <View style={{ gap: S.md }}>
@@ -197,14 +208,12 @@ export function CarteMaisons({ maisons }: { maisons: Maison[] }) {
               />
             ) : null,
           )}
+          {/* Zones de toucher élargies, sous tous les repères : un repère visible n'est jamais masqué par la zone d'un voisin. */}
           {reperes.map((p, k) => (
-            <G
-              key={k}
-              onPress={() => {
-                vibrer();
-                setChoix(k);
-              }}>
-              <Circle cx={p.x} cy={p.y} r={14} fill="transparent" />
+            <Circle key={`z${k}`} cx={p.x} cy={p.y} r={15} fill="transparent" onPress={() => choisir(k)} />
+          ))}
+          {reperes.map((p, k) => (
+            <G key={k} onPress={() => choisir(k)}>
               <Circle cx={p.x} cy={p.y} r={k === choix ? 10.5 : 9} fill={k === choix ? C.accentDeep : C.accent} stroke="#FFFFFF" strokeWidth={1.8} />
               <T x={p.x} y={p.y + 3.4} textAnchor="middle" fontSize={9.5} fontWeight="700" fill="#FFFFFF" fontFamily="system-ui, -apple-system, sans-serif">
                 {k + 1}
@@ -253,7 +262,7 @@ export function CarteMaisons({ maisons }: { maisons: Maison[] }) {
 
       <View style={s.liste}>
         {sites.map((m, k) => (
-          <Touche key={m.nom} onPress={() => setChoix(k)} selected={k === choix} style={[s.ligne, k === choix && s.ligneActive]}>
+          <Touche key={m.nom} onPress={() => choisir(k)} selected={k === choix} style={[s.ligne, k === choix && s.ligneActive]}>
             <Text style={[s.ligneNum, k === choix && { color: C.onAccent, backgroundColor: C.accent }]}>{k + 1}</Text>
             <Text style={[s.ligneNom, k === choix && { color: C.accent, fontWeight: '700' }]} numberOfLines={1}>
               {m.nom}

@@ -13,7 +13,7 @@ import { Card, Chip, Chips, GrandTitre, P, Page, Rubriques, Tag, Titre } from '.
 import { ALCOOL_PAR_ID } from '../../data/alcools';
 import { COCKTAIL_PAR_ID } from '../../data/cocktails';
 import { TOUS_COCKTAILS } from '../../data/tousCocktails';
-import { MAISONS, MARQUES } from '../../data/maisons';
+import { MAISONS_CARTE } from '../../data/maisonsPlus';
 import { PHOTOS } from '../../data/photos';
 import { NIVEAUX, choisirNiveauDetail, useNiveauDetail, type NiveauDetail } from '../../lib/store';
 import { C, DEGRADE_SCENE, S } from '../../theme';
@@ -96,32 +96,12 @@ export default function FicheAlcool() {
         ))}
       </Card>
 
-      {MAISONS[a.id] ? (
+      {MAISONS_CARTE[a.id] ? (
         <Card>
-          <Titre droite={<Tag>{MAISONS[a.id].length} lieux</Tag>}>Carte des maisons</Titre>
-          {standard ? (
-            <CarteMaisons maisons={MAISONS[a.id]} />
-          ) : (
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: S.sm }}>
-              {MAISONS[a.id].map((x) => (
-                <Tag key={x.nom}>{x.nom}</Tag>
-              ))}
-            </View>
-          )}
-          {MARQUES[a.id]?.length ? (
-            <>
-              <Text style={s.sensTitre}>Autres marques de référence</Text>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: S.sm }}>
-                {MARQUES[a.id].map((x) => (
-                  <Tag key={x} ton="neutre">
-                    {x}
-                  </Tag>
-                ))}
-              </View>
-            </>
-          ) : null}
+          <Titre droite={<Tag>{MAISONS_CARTE[a.id].length} maisons</Tag>}>Carte des maisons</Titre>
+          <CarteMaisons maisons={MAISONS_CARTE[a.id]} />
           <P muted>
-            Sélection de maisons de référence, non exhaustive ; emplacements approximatifs. {standard ? 'Touchez un repère pour lire son histoire.' : 'Passez en niveau Standard pour afficher la carte.'}
+            Touchez un repère ou un nom pour lire la fiche de la maison. Sélection non exhaustive ; emplacements approximatifs (distillerie, siège ou lieu d’origine).
           </P>
         </Card>
       ) : null}
