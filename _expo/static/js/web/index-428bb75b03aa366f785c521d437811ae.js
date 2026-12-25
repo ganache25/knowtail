@@ -1,0 +1,2 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"Inter_400Regular",{enumerable:!0,get:function(){return t}});const t=r(d[0])},1038,[1039]);
+__d(function(e,t,o,s,d,n,r){"use strict";d.exports="/assets/node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.51b6ad87261f18b6433ec52871ddfabc.ttf"},1039,[]);

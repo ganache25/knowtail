@@ -1,0 +1,1 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"DMSerifDisplay_400Regular",{enumerable:!0,get:function(){return t}});const t=r(d[0])},1042,[816]);
