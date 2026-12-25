@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 
+import { BoutonPdf } from '../../components/BoutonPdf';
 import { Verre } from '../../components/Illustrations';
 import { Compteur } from '../../components/fx';
 import { Bouton, Card, GrandTitre, Ligne, Liste, P, Page, Recherche, Tag, Titre } from '../../components/ui';
@@ -67,7 +68,7 @@ export default function MesFiches() {
               <Text style={st.label}>TAV moyen</Text>
             </View>
           </View>
-          <Bouton label="Exporter la carte (PDF)" icone="restaurant-outline" variante="contour" onPress={() => void exporterCarte(fiches)} />
+          <BoutonPdf label="Exporter la carte (PDF)" exporter={() => exporterCarte(fiches)} />
           {fiches.length > 5 ? <Recherche valeur={q} onChange={setQ} placeholder="Rechercher dans mes fiches…" /> : null}
           <Liste>
             {liste.map((f, k) => {

@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef } from 'react';
 import { Animated, View } from 'react-native';
 
+import { BoutonPdf } from '../../components/BoutonPdf';
 import { EnteteScene } from '../../components/EnteteScene';
 import { FicheView } from '../../components/FicheView';
 import { Bouton, Card, P, Page, confirmer } from '../../components/ui';
@@ -43,7 +44,7 @@ export default function MaFiche() {
             style={{ flex: 1 }}
             onPress={() => router.push(`/editeur?id=${fiche.id}`)}
           />
-          <Bouton label="PDF" icone="share-outline" variante="contour" onPress={() => void exporterFiche(fiche)} />
+          <BoutonPdf label="PDF" exporter={() => exporterFiche(fiche)} />
         </View>
       }>
       <EnteteScene />

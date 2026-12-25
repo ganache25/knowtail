@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef } from 'react';
 import { Animated, View } from 'react-native';
 
+import { BoutonPdf } from '../../components/BoutonPdf';
 import { EnteteScene } from '../../components/EnteteScene';
 import { FicheView } from '../../components/FicheView';
 import { Bouton, Card, P, Page } from '../../components/ui';
@@ -40,7 +41,7 @@ export default function CocktailSocle() {
             style={{ flex: 1 }}
             onPress={() => router.push(`/editeur?base=${fiche.id}`)}
           />
-          <Bouton label="PDF" icone="share-outline" variante="contour" onPress={() => void exporterFiche(fiche)} />
+          <BoutonPdf label="PDF" exporter={() => exporterFiche(fiche)} />
         </View>
       }>
       <EnteteScene
