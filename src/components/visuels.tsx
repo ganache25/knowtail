@@ -110,7 +110,7 @@ const s = StyleSheet.create({
   barre: { height: 18, borderRadius: 9, backgroundColor: C.cardAlt, overflow: 'hidden' },
   barreContenu: { height: 18, flexDirection: 'row' },
   legende: { flexDirection: 'row', flexWrap: 'wrap', columnGap: S.md, rowGap: 6 },
-  legendeItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  legendeItem: { maxWidth: '100%', flexDirection: 'row', alignItems: 'center', gap: 6 },
   pastille: { width: 10, height: 10, borderRadius: 5 },
-  legendeTxt: { color: C.muted, fontSize: 12 },
+  legendeTxt: { flexShrink: 1, color: C.muted, fontSize: 12 },
 });
