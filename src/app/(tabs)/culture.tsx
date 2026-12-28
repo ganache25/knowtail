@@ -8,7 +8,7 @@ import { ALCOOLS, ARTICLES } from '../../data/alcools';
 import { BARS, FIGURES, LIVRES } from '../../data/cultureBar';
 import { OUTILS, VERRERIE_DETAIL } from '../../data/materiel';
 import { SOCIETES } from '../../data/societes';
-import { C, F, OMBRE, R, S } from '../../theme';
+import { C, F, R, S } from '../../theme';
 
 function Rubrique({
   titre,
@@ -118,7 +118,6 @@ const s = StyleSheet.create({
     backgroundColor: C.card,
     borderRadius: R.lg + 4,
     padding: S.lg,
-    boxShadow: OMBRE,
   },
   visuel: {
     width: 104,

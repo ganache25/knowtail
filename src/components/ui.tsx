@@ -20,8 +20,8 @@ import {
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { C, F, HAUTEUR_ONGLETS, OMBRE, R, S } from '../theme';
-import { Bulles, Degrade, Reflet, vibrer } from './fx';
+import { C, F, LARGEUR, R, S } from '../theme';
+import { vibrer } from './fx';
 
 export type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -91,7 +91,7 @@ export function Touche({
             }
           : undefined
       }
-      onPressIn={() => vers(0.96)}
+      onPressIn={() => vers(0.985)}
       onPressOut={() => vers(1)}
       hitSlop={hitSlop}
       accessibilityRole="button"
@@ -106,16 +106,20 @@ export function Page({
   children,
   footer,
   onglet,
+  large,
   scrollY,
 }: {
   children: ReactNode;
   footer?: ReactNode;
   /** Reçoit la position de défilement, pour les effets de parallaxe. */
   scrollY?: Animated.Value;
-  /** Écran d'onglet : réserve la place de la barre d'onglets flottante. */
+  /** Écran d'onglet : pas d'en-tête au-dessus, la page gère sa marge haute. */
   onglet?: boolean;
+  /** Colonne élargie, pour les mises en page à deux colonnes. */
+  large?: boolean;
 }) {
   const insets = useSafeAreaInsets();
+  const colonne = [st.colonne, large && { maxWidth: LARGEUR }];
   return (
     <View style={st.page}>
       <Animated.ScrollView
@@ -127,16 +131,16 @@ export function Page({
         }
         contentContainerStyle={[
           st.pageContent,
-          onglet && { paddingTop: insets.top + S.xl, paddingBottom: insets.bottom + HAUTEUR_ONGLETS + S.xl },
+          onglet && { paddingTop: insets.top + S.xl },
         ]}
         keyboardShouldPersistTaps="handled"
         automaticallyAdjustKeyboardInsets
         showsVerticalScrollIndicator={false}>
-        <Apparition style={st.colonne}>{children}</Apparition>
+        <View style={colonne}>{children}</View>
       </Animated.ScrollView>
       {footer ? (
         <View style={[st.footer, { paddingBottom: S.md + insets.bottom }]}>
-          <View style={st.colonne}>{footer}</View>
+          <View style={colonne}>{footer}</View>
         </View>
       ) : null}
     </View>
@@ -247,9 +251,8 @@ export function Bouton({
         style={[
           st.bouton,
           plein ? st.boutonPlein : st.boutonContour,
-          variante === 'danger' && { backgroundColor: C.dangerSoft },
+          variante === 'danger' && { borderColor: C.danger },
         ]}>
-        {plein ? <Degrade style={[StyleSheet.absoluteFill, { borderRadius: R.pill }]} /> : null}
         {icone ? <Ionicons name={icone} size={18} color={couleur} /> : null}
         <Text style={[st.boutonTxt, { color: couleur }]}>{label}</Text>
       </Touche>
@@ -352,12 +355,11 @@ export function Recherche({
   );
 }
 
-/** Ligne de liste en carte : pastille à gauche, titre, sous-titre, complément à droite. */
+/** Ligne de liste entre deux filets : dessin éventuel, titre, sous-titre, complément à droite. */
 export function Ligne({
   titre,
   sousTitre,
   droite,
-  icone,
   monogramme,
   visuel,
   onPress,
@@ -367,9 +369,10 @@ export function Ligne({
   titre: string;
   sousTitre?: string;
   droite?: ReactNode;
+  /** Sans effet : les lignes n'affichent plus d'icône générique. */
   icone?: IconName;
   monogramme?: string;
-  /** Illustration à la place de l'icône. */
+  /** Dessin du produit. */
   visuel?: ReactNode;
   onPress: () => void;
   delai?: number;
@@ -379,16 +382,8 @@ export function Ligne({
   return (
     <Apparition delai={delai}>
       <Touche onPress={onPress} style={st.ligne}>
-        {visuel ? <View style={st.pastille}>{visuel}</View> : null}
-        {!visuel && (icone || monogramme) ? (
-          <View style={st.pastille}>
-            {icone ? (
-              <Ionicons name={icone} size={20} color={C.accent} />
-            ) : (
-              <Text style={st.monogramme}>{monogramme}</Text>
-            )}
-          </View>
-        ) : null}
+        {visuel ? <View style={st.visuel}>{visuel}</View> : null}
+        {!visuel && monogramme ? <Text style={[st.visuel, st.monogramme]}>{monogramme}</Text> : null}
         <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
           <Text style={st.ligneTitre} numberOfLines={2}>
             {titre}
@@ -399,15 +394,14 @@ export function Ligne({
             </Text>
           ) : null}
         </View>
-        {droite}
-        <Ionicons name="chevron-forward" size={16} color={C.border} />
+        {droite ?? <Ionicons name="chevron-forward" size={16} color={C.muted} />}
       </Touche>
     </Apparition>
   );
 }
 
 export function Liste({ children }: { children: ReactNode }) {
-  return <View style={{ gap: S.sm + 2 }}>{children}</View>;
+  return <View style={st.liste}>{children}</View>;
 }
 
 export function Depliant({
@@ -435,11 +429,6 @@ export function Depliant({
         accessibilityRole="button"
         accessibilityState={{ expanded: ouvert }}
         style={st.depliantTete}>
-        {icone ? (
-          <View style={[st.pastille, { width: 36, height: 36 }]}>
-            <Ionicons name={icone} size={18} color={C.accent} />
-          </View>
-        ) : null}
         <Text style={st.depliantTitre}>{titre}</Text>
         <Animated.View
           style={{
@@ -480,11 +469,6 @@ export function Hero({
 }) {
   return (
     <View style={st.hero}>
-      <Degrade style={StyleSheet.absoluteFill} />
-      <View style={[st.bulle, { width: 220, height: 220, top: -90, right: -60 }]} />
-      <View style={[st.bulle, { width: 140, height: 140, bottom: -70, right: 70, opacity: 0.07 }]} />
-      <Bulles />
-      <Reflet />
       {surtitre ? <Text style={st.heroSur}>{surtitre}</Text> : null}
       <Text style={st.heroTitre}>{titre}</Text>
       {texte ? <Text style={st.heroTexte}>{texte}</Text> : null}
@@ -514,15 +498,14 @@ export const st = StyleSheet.create({
     paddingHorizontal: S.lg,
     paddingVertical: S.md,
     alignItems: 'center',
-    borderTopLeftRadius: R.lg,
-    borderTopRightRadius: R.lg,
-    boxShadow: '0 -6px 24px rgba(86, 18, 42, 0.08)',
+    borderTopWidth: 1,
+    borderTopColor: C.border,
   },
-  card: { backgroundColor: C.card, borderRadius: R.lg, padding: S.lg + 2, gap: S.md, boxShadow: OMBRE },
+  card: { borderTopWidth: 1, borderTopColor: C.border, paddingTop: S.lg, paddingBottom: S.sm, gap: S.md },
   titreLigne: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: S.md },
-  titre: { color: C.accent, fontSize: 12, fontWeight: '700', letterSpacing: 1.6, textTransform: 'uppercase' },
+  titre: { color: C.text, fontFamily: F.display, fontSize: 22, lineHeight: 28 },
   grandTitre: { color: C.text, fontFamily: F.display, fontSize: 34, lineHeight: 40 },
-  sousTitre: { color: C.accent, fontSize: 16, lineHeight: 22, fontStyle: 'italic' },
+  sousTitre: { color: C.muted, fontSize: 16, lineHeight: 23 },
   p: { color: C.text, fontSize: 15, lineHeight: 23 },
   pMuted: { color: C.muted, fontSize: 13, lineHeight: 19 },
   chip: {
@@ -530,9 +513,9 @@ export const st = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     paddingHorizontal: 15,
-    paddingVertical: 9,
-    borderRadius: R.pill,
-    backgroundColor: C.card,
+    paddingVertical: 8,
+    borderRadius: R.sm,
+    backgroundColor: 'transparent',
     borderWidth: 1,
     borderColor: C.border,
   },
@@ -551,17 +534,19 @@ export const st = StyleSheet.create({
     gap: S.sm,
     paddingVertical: 14,
     paddingHorizontal: S.lg + 2,
-    borderRadius: R.pill,
+    borderRadius: R.md,
+    borderWidth: 1,
+    borderColor: C.accent,
   },
-  boutonPlein: { backgroundColor: C.accent, boxShadow: '0 8px 20px rgba(122, 31, 61, 0.28)' },
-  boutonContour: { backgroundColor: C.accentDark },
+  boutonPlein: { backgroundColor: C.accent },
+  boutonContour: { backgroundColor: 'transparent' },
   boutonTxt: { fontSize: 15, fontWeight: '700' },
   label: { color: C.muted, fontSize: 13, fontWeight: '500' },
   input: {
     backgroundColor: C.bg,
     borderWidth: 1,
     borderColor: C.border,
-    borderRadius: R.sm + 2,
+    borderRadius: R.sm,
     paddingHorizontal: 14,
     paddingVertical: 11,
     color: C.text,
@@ -573,45 +558,36 @@ export const st = StyleSheet.create({
     alignItems: 'center',
     gap: S.sm,
     backgroundColor: C.card,
-    borderRadius: R.pill,
-    paddingHorizontal: 18,
-    boxShadow: OMBRE,
+    borderRadius: R.md,
+    borderWidth: 1,
+    borderColor: C.border,
+    paddingHorizontal: 14,
   },
   rechercheInput: { flex: 1, color: C.text, fontSize: 16, paddingVertical: 13 },
   ligne: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: S.md,
-    padding: S.md + 2,
-    backgroundColor: C.card,
-    borderRadius: R.md + 2,
-    boxShadow: OMBRE,
+    paddingVertical: S.md + 2,
+    borderBottomWidth: 1,
+    borderBottomColor: C.border,
   },
-  pastille: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
-    backgroundColor: C.accentDark,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  liste: { borderTopWidth: 1, borderTopColor: C.border },
+  visuel: { width: 40, alignItems: 'center', justifyContent: 'center', textAlign: 'center' },
   monogramme: { color: C.accent, fontFamily: F.display, fontSize: 20 },
-  ligneTitre: { color: C.text, fontSize: 17, fontWeight: '700' },
-  ligneSous: { color: C.muted, fontSize: 13, lineHeight: 18 },
-  depliantTete: { flexDirection: 'row', alignItems: 'center', padding: S.lg, gap: S.md },
+  ligneTitre: { color: C.text, fontFamily: F.display, fontSize: 20, lineHeight: 25 },
+  ligneSous: { color: C.muted, fontSize: 14, lineHeight: 20 },
+  depliantTete: { flexDirection: 'row', alignItems: 'center', paddingVertical: S.lg, gap: S.md },
   depliantTitre: { color: C.text, fontSize: 16, fontWeight: '700', flex: 1 },
-  depliantCorps: { paddingHorizontal: S.lg + 2, paddingBottom: S.lg + 2, gap: S.md },
+  depliantCorps: { paddingBottom: S.lg + 2, gap: S.md },
   rubriqueTitre: { color: C.accent, fontSize: 15, fontWeight: '700' },
   hero: {
     backgroundColor: C.accent,
-    borderRadius: R.lg + 6,
+    borderRadius: R.lg,
     padding: S.xl,
     gap: S.sm,
-    overflow: 'hidden',
-    boxShadow: '0 14px 34px rgba(122, 31, 61, 0.30)',
   },
-  bulle: { position: 'absolute', borderRadius: 999, backgroundColor: '#FFFFFF', opacity: 0.09 },
-  heroSur: { color: '#E9CFA0', fontSize: 12, fontWeight: '700', letterSpacing: 1.6, textTransform: 'uppercase' },
+  heroSur: { color: '#F6E3E8', fontSize: 14 },
   heroTitre: { color: '#FFFFFF', fontFamily: F.display, fontSize: 32, lineHeight: 38 },
   heroTexte: { color: '#F6E3E8', fontSize: 15, lineHeight: 22 },
 });

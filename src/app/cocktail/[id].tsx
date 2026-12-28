@@ -1,6 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useRef } from 'react';
-import { Animated, View } from 'react-native';
+import { View } from 'react-native';
 
 import { BoutonPdf } from '../../components/BoutonPdf';
 import { EnteteScene } from '../../components/EnteteScene';
@@ -15,7 +14,6 @@ export default function CocktailSocle() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const favoris = useFavoris();
-  const scrollY = useRef(new Animated.Value(0)).current;
   const fiche = FICHE_PAR_ID[id];
 
   if (!fiche) {
@@ -32,13 +30,13 @@ export default function CocktailSocle() {
 
   return (
     <Page
-      scrollY={scrollY}
+      large
       footer={
         <View style={{ flexDirection: 'row', gap: S.sm }}>
           <Bouton
             label="Créer une revisite"
             icone="create"
-            style={{ flex: 1 }}
+            style={{ flexGrow: 1, flexShrink: 1, maxWidth: 420 }}
             onPress={() => router.push(`/editeur?base=${fiche.id}`)}
           />
           <BoutonPdf label="PDF" exporter={() => exporterFiche(fiche)} />
@@ -51,7 +49,7 @@ export default function CocktailSocle() {
           onPress: () => void basculerFavori(fiche.id),
         }}
       />
-      <FicheView fiche={fiche} scrollY={scrollY} />
+      <FicheView fiche={fiche} />
     </Page>
   );
 }

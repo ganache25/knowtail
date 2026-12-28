@@ -1,6 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useRef } from 'react';
-import { Animated, View } from 'react-native';
+import { View } from 'react-native';
 
 import { BoutonPdf } from '../../components/BoutonPdf';
 import { EnteteScene } from '../../components/EnteteScene';
@@ -17,7 +16,6 @@ export default function MaFiche() {
   const router = useRouter();
   const { fiches, charge } = useFiches();
   const fiche = fiches.find((f) => f.id === id);
-  const scrollY = useRef(new Animated.Value(0)).current;
 
   if (!fiche) {
     return (
@@ -35,20 +33,20 @@ export default function MaFiche() {
 
   return (
     <Page
-      scrollY={scrollY}
+      large
       footer={
         <View style={{ flexDirection: 'row', gap: S.sm }}>
           <Bouton
             label="Modifier"
             icone="create"
-            style={{ flex: 1 }}
+            style={{ flexGrow: 1, flexShrink: 1, maxWidth: 420 }}
             onPress={() => router.push(`/editeur?id=${fiche.id}`)}
           />
           <BoutonPdf label="PDF" exporter={() => exporterFiche(fiche)} />
         </View>
       }>
       <EnteteScene />
-      <FicheView fiche={fiche} scrollY={scrollY} />
+      <FicheView fiche={fiche} />
       {base ? <P muted>Revisite du {base.source === 'socle' ? 'cocktail de référence' : 'classique IBA'} {base.nom}.</P> : null}
       <View style={{ flexDirection: 'row', gap: S.sm }}>
         <Bouton

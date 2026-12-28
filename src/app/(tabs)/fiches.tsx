@@ -12,7 +12,7 @@ import { calculer, euro } from '../../lib/calc';
 import { exporterCarte } from '../../lib/pdf';
 import { restaurerSauvegarde, telechargerSauvegarde } from '../../lib/sauvegarde';
 import { useFiches } from '../../lib/store';
-import { C, F, OMBRE, R, S } from '../../theme';
+import { C, F, R, S } from '../../theme';
 import { normaliser } from '../../lib/texte';
 
 export default function MesFiches() {
@@ -123,7 +123,7 @@ function Sauvegarde() {
 
 const st = StyleSheet.create({
   tuiles: { flexDirection: 'row', gap: S.sm + 2 },
-  tuile: { flex: 1, backgroundColor: C.card, borderRadius: R.md + 2, paddingVertical: S.lg, alignItems: 'center', gap: 2, boxShadow: OMBRE },
+  tuile: { flex: 1, backgroundColor: C.card, borderRadius: R.md + 2, paddingVertical: S.lg, alignItems: 'center', gap: 2 },
   valeur: { color: C.accent, fontFamily: F.display, fontSize: 24 },
   label: { color: C.muted, fontSize: 12 },
 });

@@ -1,34 +1,16 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { Animated, Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Image, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
-import { LIB_CATEGORIE, LIB_GLACE, LIB_METHODE, LIB_TYPE, type Fiche, type Ingredient, type Methode } from '../data/types';
+import { LIB_CATEGORIE, LIB_GLACE, LIB_METHODE, LIB_TYPE, type Fiche, type Ingredient } from '../data/types';
 import { allergenes } from '../lib/allergenes';
 import { calculer, categorieDe, euro, libelleQuantite, nombre } from '../lib/calc';
 import { PHOTOS } from '../data/photos';
 import { choisirPhoto, photoDe, supprimerPhoto, usePhoto } from '../lib/photos';
-import { C, DEGRADE_SCENE, F, R, S } from '../theme';
-import { Bulles, Compteur, Degrade } from './fx';
+import { C, F, GRAND_ECRAN, R, S } from '../theme';
 import { MethodeAnimee } from './MethodeAnimee';
 import { Verre } from './Illustrations';
-import { Card, ChampNombre, Chip, P, Tag, Titre, type IconName } from './ui';
+import { Card, ChampNombre, Chip, P, Titre } from './ui';
 import { Proportions } from './visuels';
-
-export const ICONE_METHODE: Record<Methode, IconName> = {
-  shaker: 'flask',
-  'verre-melange': 'beaker',
-  direct: 'wine',
-};
-
-function Meta({ label, valeur }: { label: string; valeur: string }) {
-  return (
-    <View style={s.meta}>
-      <Text style={s.metaLabel}>{label}</Text>
-      <Text style={s.metaValeur}>{valeur}</Text>
-    </View>
-  );
-}
 
 /** Quantité multipliée pour une préparation en nombre : passe en litres au-delà de 1 000 ml. */
 function quantiteBatch(i: Ingredient, n: number): string {
@@ -51,142 +33,75 @@ export function CreditPhoto({ cle, mention }: { cle: string; mention?: string })
 
 const PETILLANT = /champagne|prosecco|effervescent|gazeuse|ginger|soda|tonic|bière|cidre/i;
 
-/** Grande scène d'en-tête : la photo de l'utilisateur, ou le verre dessiné qui se remplit. */
-function Scene({ fiche, scrollY }: { fiche: Fiche; scrollY?: Animated.Value }) {
-  const insets = useSafeAreaInsets();
-  const perso = usePhoto(fiche.id);
-  const libre = undefined as { image: number } | undefined;
-  // Par défaut on montre la photo ; un bouton permet de revenir au verre dessiné du socle.
+/** Le verre dessiné, ou la photo de la personne, avec les actions en dessous. */
+function Visuel({ fiche, grand }: { fiche: Fiche; grand: boolean }) {
+  const photo = usePhoto(fiche.id);
   const [dessin, setDessin] = useState(false);
-  const photo = dessin ? null : (perso ?? null);
-  const image = photo ? { uri: photo } : !dessin && libre ? libre.image : null;
   const [erreur, setErreur] = useState('');
-  const y = scrollY ?? new Animated.Value(0);
+  const cote = grand ? 220 : 128;
   const petillant = fiche.ingredients.some((i) => PETILLANT.test(i.nom));
   return (
-    <View style={[s.scene, { paddingTop: insets.top + 46 }]}>
-      <Degrade couleurs={DEGRADE_SCENE} style={StyleSheet.absoluteFill} />
-      {image ? (
-        <Animated.View
-          style={[
-            StyleSheet.absoluteFill,
-            {
-              transform: [
-                { translateY: y.interpolate({ inputRange: [-200, 0, 300], outputRange: [-40, 0, 90], extrapolate: 'clamp' }) },
-                { scale: y.interpolate({ inputRange: [-200, 0], outputRange: [1.35, 1.05], extrapolateRight: 'clamp' }) },
-              ],
-            },
-          ]}>
-          <Image source={image} style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]} resizeMode="cover" accessibilityLabel={`Photo du cocktail ${fiche.nom}`} />
-        </Animated.View>
+    <View style={{ width: cote, alignItems: 'center', gap: S.sm }}>
+      {photo && !dessin ? (
+        <Image source={{ uri: photo }} style={{ width: cote, height: cote * 1.2, borderRadius: R.sm }} resizeMode="cover" accessibilityLabel={`Photo du cocktail ${fiche.nom}`} />
       ) : (
-        <>
-          <Bulles nombre={7} />
-          <View style={s.halo} />
-          <Animated.View
-            style={{
-              opacity: y.interpolate({ inputRange: [0, 240], outputRange: [1, 0.2], extrapolate: 'clamp' }),
-              transform: [
-                { translateY: y.interpolate({ inputRange: [-200, 0, 300], outputRange: [-30, 0, 70], extrapolate: 'clamp' }) },
-                { scale: y.interpolate({ inputRange: [-200, 0], outputRange: [1.3, 1], extrapolateRight: 'clamp' }) },
-              ],
-            }}>
-            <Verre verre={fiche.verre} couleur={fiche.couleur} taille={170} anime riche bulles={petillant} garniture={fiche.garniture} decor={fiche.decor} trait="#F8E9ED" />
-          </Animated.View>
-        </>
+        <Verre verre={fiche.verre} couleur={fiche.couleur} taille={cote} riche bulles={petillant} garniture={fiche.garniture} decor={fiche.decor} />
       )}
-      {image ? <Degrade couleurs={['rgba(0,0,0,0.38)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0.30)']} style={StyleSheet.absoluteFill} /> : null}
-      <View style={s.sceneActions}>
-        {perso || libre ? (
-          <Pressable
-            onPress={() => setDessin((d) => !d)}
-            accessibilityRole="button"
-            accessibilityLabel={dessin ? 'Afficher la photo' : 'Afficher le verre dessiné'}
-            style={s.sceneBouton}>
-            <Ionicons name={dessin ? 'image-outline' : 'wine-outline'} size={17} color="#FFFFFF" />
-          </Pressable>
-        ) : null}
-        {photo ? (
-          <Pressable
-            onPress={() => void supprimerPhoto(fiche.id)}
-            accessibilityRole="button"
-            accessibilityLabel="Retirer la photo"
-            style={s.sceneBouton}>
-            <Ionicons name="trash-outline" size={17} color="#FFFFFF" />
-          </Pressable>
-        ) : null}
-        <Pressable
-          onPress={async () => {
-            const avant = photoDe(fiche.id);
-            setErreur((await choisirPhoto(fiche.id)) ?? '');
-            // Une photo vient d'être choisie : on la montre, même si le verre dessiné était affiché.
-            if (photoDe(fiche.id) !== avant) setDessin(false);
-          }}
-          accessibilityRole="button"
-          accessibilityLabel={perso ? 'Changer la photo' : 'Ajouter une photo'}
-          style={s.sceneBouton}>
-          <Ionicons name="camera-outline" size={18} color="#FFFFFF" />
-          <Text style={s.sceneBoutonTxt}>{perso ? 'Changer' : 'Ma photo'}</Text>
-        </Pressable>
-      </View>
-      {erreur ? <Text style={s.sceneErreur}>{erreur}</Text> : null}
+      <Action
+        label={photo ? 'Changer la photo' : 'Ajouter ma photo'}
+        onPress={async () => {
+          const avant = photoDe(fiche.id);
+          setErreur((await choisirPhoto(fiche.id)) ?? '');
+          // Une photo vient d'être choisie : on la montre, même si le verre dessiné était affiché.
+          if (photoDe(fiche.id) !== avant) setDessin(false);
+        }}
+      />
+      {photo ? <Action label={dessin ? 'Voir la photo' : 'Voir le dessin'} onPress={() => setDessin((d) => !d)} /> : null}
+      {photo ? <Action label="Retirer la photo" onPress={() => void supprimerPhoto(fiche.id)} /> : null}
+      {erreur ? <Text style={s.erreur}>{erreur}</Text> : null}
     </View>
   );
 }
 
-export function FicheView({ fiche, scrollY }: { fiche: Fiche; scrollY?: Animated.Value }) {
+function Action({ label, onPress }: { label: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" hitSlop={6}>
+      <Text style={s.action}>{label}</Text>
+    </Pressable>
+  );
+}
+
+/** Lignes « intitulé, valeur » séparées par des filets, comme sur une fiche technique papier. */
+function Lignes({ lignes }: { lignes: [string, string][] }) {
+  return (
+    <View>
+      {lignes.map(([a, b], k) => (
+        <View key={a} style={[s.ligne, k === lignes.length - 1 && { borderBottomWidth: 0 }]}>
+          <Text style={s.ligneLabel}>{a}</Text>
+          <Text style={s.ligneValeur}>{b}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+export function FicheView({ fiche }: { fiche: Fiche }) {
+  const { width } = useWindowDimensions();
+  const grand = width >= GRAND_ECRAN;
   const [verres, setVerres] = useState(1);
   const c = calculer(fiche.ingredients, fiche.ratio);
   const tav = fiche.tavOfficiel ?? Math.round(c.tav);
   const all = allergenes(fiche);
   const n = Math.max(1, verres);
+  const origine = fiche.source === 'socle' ? 'Cocktail du socle' : fiche.source === 'iba' && fiche.categorieIBA ? `IBA, ${fiche.categorieIBA}` : null;
 
-  return (
+  const recette = (
     <>
-      <Scene fiche={fiche} scrollY={scrollY} />
-
-      <View style={{ gap: S.sm }}>
-        <Text style={s.nom}>{fiche.nom}</Text>
-        {fiche.descripteurs ? <Text style={s.desc}>{fiche.descripteurs}</Text> : null}
-        <View style={s.tags}>
-          {fiche.source === 'socle' ? <Tag>Socle</Tag> : null}
-          {fiche.source === 'iba' && fiche.categorieIBA ? <Tag>IBA · {fiche.categorieIBA}</Tag> : null}
-          <Tag>{LIB_CATEGORIE[categorieDe(fiche)]}</Tag>
-          <Tag>{LIB_TYPE[fiche.type]}</Tag>
-          <Tag>{LIB_METHODE[fiche.methode]}</Tag>
-        </View>
-      </View>
-
-      <View style={s.chiffres}>
-        <Degrade style={StyleSheet.absoluteFill} />
-        <View style={s.chiffre}>
-          <Compteur valeur={tav} suffixe=" %" style={s.chiffreValeur} />
-          <Text style={s.chiffreLabel}>TAV</Text>
-        </View>
-        <View style={s.sep} />
-        <View style={s.chiffre}>
-          <Compteur valeur={c.volume} suffixe=" ml" style={s.chiffreValeur} />
-          <Text style={s.chiffreLabel}>Contenance</Text>
-        </View>
-        <View style={s.sep} />
-        <View style={s.chiffre}>
-          <Compteur valeur={c.coutMatiere} decimales={2} suffixe=" €" style={s.chiffreValeur} />
-          <Text style={s.chiffreLabel}>Coût HT</Text>
-        </View>
-      </View>
-
-      {fiche.historique ? (
-        <Card>
-          <Titre>Historique</Titre>
-          <P>{fiche.historique}</P>
-        </Card>
-      ) : null}
-
       <Card>
-        <Titre droite={n > 1 ? <Tag>{n} verres</Tag> : undefined}>Ingrédients</Titre>
+        <Titre droite={n > 1 ? <Text style={s.pour}>pour {n} verres</Text> : undefined}>Ingrédients</Titre>
         <View>
           {fiche.ingredients.map((i, k) => (
-            <View key={k} style={[s.ing, k === fiche.ingredients.length - 1 && { borderBottomWidth: 0 }]}>
+            <View key={k} style={[s.ligne, k === fiche.ingredients.length - 1 && { borderBottomWidth: 0 }]}>
               <Text style={s.ingQte}>{quantiteBatch(i, n)}</Text>
               <Text style={s.ingNom}>{i.nom}</Text>
             </View>
@@ -194,10 +109,7 @@ export function FicheView({ fiche, scrollY }: { fiche: Fiche; scrollY?: Animated
         </View>
         <Proportions ingredients={fiche.ingredients} />
         <View style={s.batch}>
-          <View style={s.batchTete}>
-            <Ionicons name="layers-outline" size={18} color={C.accent} />
-            <Text style={s.batchLabel}>Nombre de verres à préparer</Text>
-          </View>
+          <Text style={s.batchLabel}>Nombre de verres à préparer</Text>
           <View style={s.batchChips}>
             {[1, 4, 10, 20].map((v) => (
               <Chip key={v} label={String(v)} actif={n === v} onPress={() => setVerres(v)} />
@@ -221,29 +133,35 @@ export function FicheView({ fiche, scrollY }: { fiche: Fiche; scrollY?: Animated
 
       <Card>
         <Titre>Service</Titre>
-        <View style={s.metas}>
-          <Meta label="Méthode" valeur={LIB_METHODE[fiche.methode]} />
-          <Meta label="Verre" valeur={fiche.verre} />
-          <Meta label="Glace" valeur={LIB_GLACE[fiche.glace]} />
-          <Meta label="Garniture" valeur={fiche.garniture || '/'} />
-        </View>
+        <Lignes
+          lignes={[
+            ['Méthode', LIB_METHODE[fiche.methode]],
+            ['Verre', fiche.verre],
+            ['Glace', LIB_GLACE[fiche.glace]],
+            ['Garniture', fiche.garniture || '/'],
+          ]}
+        />
       </Card>
+    </>
+  );
 
-      <Card>
-        <Titre>Technique</Titre>
-        <MethodeAnimee fiche={fiche} />
-        <View style={{ gap: S.md }}>
-          {fiche.technique.map((t, k) => (
-            <View key={k} style={s.etape}>
-              <View style={s.etapeNum}>
-                <Text style={s.etapeNumTxt}>{k + 1}</Text>
-              </View>
-              <Text style={s.etapeTxt}>{t}</Text>
-            </View>
-          ))}
-        </View>
-      </Card>
+  const technique = (
+    <Card>
+      <Titre>Technique</Titre>
+      <View style={{ gap: S.sm + 2 }}>
+        {fiche.technique.map((t, k) => (
+          <View key={k} style={s.etape}>
+            <Text style={s.etapeNum}>{k + 1}</Text>
+            <Text style={s.etapeTxt}>{t}</Text>
+          </View>
+        ))}
+      </View>
+      <MethodeAnimee fiche={fiche} />
+    </Card>
+  );
 
+  const savoir = (
+    <>
       {fiche.variantes.length ? (
         <Card>
           <Titre>Variantes</Titre>
@@ -257,11 +175,18 @@ export function FicheView({ fiche, scrollY }: { fiche: Fiche; scrollY?: Animated
       ) : null}
 
       {fiche.nb.length ? (
-        <Card style={{ backgroundColor: C.accentDark, boxShadow: 'none' }}>
+        <Card>
           <Titre>N.B.</Titre>
           {fiche.nb.map((x) => (
             <P key={x}>{x}</P>
           ))}
+        </Card>
+      ) : null}
+
+      {fiche.historique ? (
+        <Card>
+          <Titre>Histoire</Titre>
+          <P>{fiche.historique}</P>
         </Card>
       ) : null}
 
@@ -271,31 +196,23 @@ export function FicheView({ fiche, scrollY }: { fiche: Fiche; scrollY?: Animated
           <P>{fiche.notes}</P>
         </Card>
       ) : null}
+    </>
+  );
 
+  const chiffres = (
+    <>
       <Card>
-        <Titre>Allergènes à signaler</Titre>
-        {all.length ? (
-          <View style={s.tags}>
-            {all.map((a) => (
-              <Tag key={a}>{a}</Tag>
-            ))}
-          </View>
-        ) : (
-          <P>Aucun allergène repéré dans la liste des ingrédients.</P>
-        )}
-        <P muted>Repérage indicatif d’après le nom des ingrédients : vérifiez toujours l’étiquette des produits utilisés.</P>
-      </Card>
-
-      <Card>
-        <Titre>Chiffres</Titre>
-        <View style={s.metas}>
-          {fiche.tavOfficiel != null ? <Meta label="TAV publié (socle)" valeur={`${fiche.tavOfficiel} %`} /> : null}
-          <Meta label="TAV calculé" valeur={`${nombre(c.tav, 1)} %`} />
-          <Meta label="Alcool pur" valeur={`${nombre(c.alcoolPur, 1)} g`} />
-          <Meta label="Verres standard" valeur={nombre(c.verresStandard, 1)} />
-          <Meta label="Coût matière HT" valeur={euro(c.coutMatiere)} />
-          <Meta label={`Prix TTC (ratio ${nombre(fiche.ratio)} %)`} valeur={euro(c.prixTTC)} />
-        </View>
+        <Titre>Coût et alcool</Titre>
+        <Lignes
+          lignes={[
+            ...(fiche.tavOfficiel != null ? [['TAV publié (socle)', `${fiche.tavOfficiel} %`] as [string, string]] : []),
+            ['TAV calculé', `${nombre(c.tav, 1)} %`],
+            ['Alcool pur', `${nombre(c.alcoolPur, 1)} g`],
+            ['Verres standard', nombre(c.verresStandard, 1)],
+            ['Coût matière HT', euro(c.coutMatiere)],
+            [`Prix TTC (ratio ${nombre(fiche.ratio)} %)`, euro(c.prixTTC)],
+          ]}
+        />
         <P muted>
           {fiche.source === 'iba'
             ? 'TAV et coûts calculés avec la mercuriale indicative de Knowtail (décoration comptée à 10 % du coût matière).'
@@ -304,81 +221,86 @@ export function FicheView({ fiche, scrollY }: { fiche: Fiche; scrollY?: Animated
             : `Décoration comptée à 10 % du coût matière. Prix de vente HT ${euro(c.prixHT)}, TVA ${c.tva} %.`}
         </P>
       </Card>
+
+      <Card>
+        <Titre>Allergènes à signaler</Titre>
+        <P>{all.length ? all.join(', ') : 'Aucun allergène repéré dans la liste des ingrédients.'}</P>
+        <P muted>Repérage indicatif d’après le nom des ingrédients : vérifiez toujours l’étiquette des produits utilisés.</P>
+      </Card>
+    </>
+  );
+
+  // Sur téléphone, un nom long prend toute la largeur : à côté du dessin, il serait coupé en plein mot.
+  const nomSeul = !grand && fiche.nom.length > 9;
+  const titre = (
+    <View style={{ gap: S.xs }}>
+      {origine ? <Text style={s.origine}>{origine}</Text> : null}
+      <Text style={[s.nom, grand && { fontSize: 64, lineHeight: 70 }, nomSeul && fiche.nom.length > 16 && { fontSize: 34, lineHeight: 39 }]}>{fiche.nom}</Text>
+    </View>
+  );
+
+  return (
+    <>
+      {nomSeul ? titre : null}
+      <View style={s.tete}>
+        <View style={s.teteTexte}>
+          {nomSeul ? null : titre}
+          {fiche.descripteurs ? <Text style={s.desc}>{fiche.descripteurs}</Text> : null}
+          <Text style={s.infos}>
+            {LIB_CATEGORIE[categorieDe(fiche)]}, {LIB_TYPE[fiche.type].toLowerCase()}
+          </Text>
+          <Text style={s.infos}>
+            {tav} % vol. · {nombre(c.volume)} ml · {euro(c.coutMatiere)} HT
+          </Text>
+        </View>
+        <Visuel fiche={fiche} grand={grand} />
+      </View>
+      {grand ? (
+        <View style={s.colonnes}>
+          <View style={s.colonne}>
+            {recette}
+            {chiffres}
+          </View>
+          <View style={s.colonne}>
+            {technique}
+            {savoir}
+          </View>
+        </View>
+      ) : (
+        <>
+          {recette}
+          {technique}
+          {savoir}
+          {chiffres}
+        </>
+      )}
     </>
   );
 }
 
 const s = StyleSheet.create({
-  scene: {
-    height: 330,
-    marginHorizontal: -(S.lg + 2),
-    marginTop: -(S.lg + 2),
-    borderBottomLeftRadius: 36,
-    borderBottomRightRadius: 36,
-    overflow: 'hidden',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  halo: { position: 'absolute', width: 260, height: 260, borderRadius: 130, backgroundColor: '#FFFFFF', opacity: 0.07 },
-  sceneActions: { position: 'absolute', right: S.lg, bottom: S.lg, flexDirection: 'row', gap: S.sm },
-  sceneBouton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 12,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: 'rgba(0,0,0,0.32)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.28)',
-  },
-  credit: { color: C.muted, fontSize: 11, lineHeight: 15, marginTop: -S.sm },
-  sceneBoutonTxt: { color: '#FFFFFF', fontSize: 13, fontWeight: '600' },
-  sceneErreur: { position: 'absolute', left: S.lg, right: S.lg, top: 100, color: '#FFFFFF', backgroundColor: 'rgba(0,0,0,0.5)', padding: S.sm, borderRadius: 10, fontSize: 13, textAlign: 'center' },
-  nom: { color: C.text, fontFamily: F.display, fontSize: 40, lineHeight: 46 },
-  desc: { color: C.accent, fontSize: 17, fontStyle: 'italic' },
-  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: S.sm, marginTop: S.xs },
-  chiffres: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: C.accent,
-    borderRadius: R.lg,
-    paddingVertical: S.lg,
-    overflow: 'hidden',
-    boxShadow: '0 12px 28px rgba(122, 31, 61, 0.26)',
-  },
-  chiffre: { flex: 1, alignItems: 'center', gap: 2 },
-  chiffreValeur: { color: '#FFFFFF', fontFamily: F.display, fontSize: 22 },
-  chiffreLabel: { color: '#F3D5DD', fontSize: 12 },
-  sep: { width: 1, height: 28, backgroundColor: 'rgba(255,255,255,0.22)' },
-  ing: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    gap: S.md,
-    paddingVertical: 11,
-    borderBottomWidth: 1,
-    borderBottomColor: C.border,
-  },
-  ingQte: { color: C.accent, fontSize: 16, fontWeight: '700', width: 104, fontVariant: ['tabular-nums'] },
-  ingNom: { color: C.text, fontSize: 16, flex: 1 },
-  batch: { gap: S.sm + 2, backgroundColor: C.cardAlt, borderRadius: R.md, padding: S.md + 2 },
-  batchTete: { flexDirection: 'row', alignItems: 'center', gap: S.sm },
-  batchLabel: { color: C.text, fontSize: 14, fontWeight: '600' },
+  credit: { color: C.muted, fontSize: 12, lineHeight: 16, marginTop: -S.sm },
+  tete: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: S.md },
+  teteTexte: { flex: 1, minWidth: 0, gap: S.xs },
+  origine: { color: C.accent, fontSize: 14, fontWeight: '600' },
+  nom: { color: C.text, fontFamily: F.display, fontSize: 40, lineHeight: 44 },
+  desc: { color: C.text, fontSize: 17, lineHeight: 24, marginBottom: S.sm },
+  infos: { color: C.muted, fontSize: 14, lineHeight: 20 },
+  action: { color: C.accent, fontSize: 13, textDecorationLine: 'underline', textAlign: 'center' },
+  erreur: { color: C.danger, fontSize: 13, textAlign: 'center' },
+  colonnes: { flexDirection: 'row', gap: 56, alignItems: 'flex-start' },
+  colonne: { flex: 1, minWidth: 0, gap: S.lg + 2 },
+  ligne: { flexDirection: 'row', alignItems: 'baseline', gap: S.md, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.border },
+  ligneLabel: { color: C.muted, fontSize: 15, flex: 1 },
+  ligneValeur: { color: C.text, fontSize: 16, flex: 1.2, fontVariant: ['tabular-nums'] },
+  pour: { color: C.accent, fontSize: 14, fontWeight: '600' },
+  ingQte: { color: C.accent, fontSize: 17, fontWeight: '700', width: 92, fontVariant: ['tabular-nums'] },
+  ingNom: { color: C.text, fontSize: 17, flex: 1 },
+  batch: { gap: S.sm, marginTop: S.xs },
+  batchLabel: { color: C.muted, fontSize: 14 },
   batchChips: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: S.sm },
-  metas: { flexDirection: 'row', flexWrap: 'wrap', rowGap: S.md },
-  meta: { width: '50%', paddingRight: S.sm, gap: 2 },
-  metaLabel: { color: C.muted, fontSize: 12 },
-  metaValeur: { color: C.text, fontSize: 16, fontWeight: '600' },
-  etape: { flexDirection: 'row', gap: S.md, alignItems: 'flex-start' },
-  etapeNum: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    backgroundColor: C.accentDark,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  etapeNumTxt: { color: C.accent, fontSize: 13, fontWeight: '700' },
-  etapeTxt: { color: C.text, fontSize: 15, lineHeight: 22, flex: 1, paddingTop: 2 },
+  etape: { flexDirection: 'row', gap: S.md, alignItems: 'baseline' },
+  etapeNum: { color: C.accent, fontFamily: F.display, fontSize: 20, width: 24 },
+  etapeTxt: { color: C.text, fontSize: 16, lineHeight: 23, flex: 1 },
   varNom: { color: C.accent, fontSize: 15, fontWeight: '700' },
 });

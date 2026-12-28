@@ -4,7 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { Platform, View } from 'react-native';
 
-import { Intro } from '../components/Intro';
+import { MenuHaut } from '../components/MenuHaut';
 import { infosPage, titreComplet } from '../lib/titres';
 import { C, F } from '../theme';
 
@@ -30,6 +30,7 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={theme}>
       <StatusBar style="dark" />
+      <MenuHaut />
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: C.bg },
@@ -57,7 +58,6 @@ export default function RootLayout() {
         <Stack.Screen name="outils/calculs" options={{ title: 'Calculateurs' }} />
         <Stack.Screen name="outils/mercuriale" options={{ title: 'Ma mercuriale' }} />
       </Stack>
-      <Intro />
     </ThemeProvider>
   );
 }
