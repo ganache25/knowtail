@@ -6,6 +6,7 @@ import { Platform, View } from 'react-native';
 
 import { BoutonRetour } from '../components/EnteteScene';
 import { MenuHaut } from '../components/MenuHaut';
+import { compterVisite } from '../lib/mesure';
 import { infosPage, titreComplet } from '../lib/titres';
 import { C } from '../theme';
 
@@ -23,6 +24,7 @@ export default function RootLayout() {
     if (Platform.OS !== 'web') return;
     const infos = infosPage(chemin);
     document.title = infos ? titreComplet(infos) : 'Knowtail';
+    compterVisite(chemin);
   }, [chemin]);
   const [pret, erreur] = useFonts({ DMSerifDisplay_400Regular });
   // Si la police ne se charge pas, l'application s'affiche quand même avec la police système.

@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 
-import { Card, Depliant, GrandTitre, P, Page, Titre, Touche } from '../components/ui';
+import { Bouton, Card, Depliant, GrandTitre, P, Page, Titre, Touche } from '../components/ui';
 import { ALCOOL_PAR_ID } from '../data/alcools';
 import { COCKTAIL_PAR_ID } from '../data/cocktails';
 import { PHOTOS } from '../data/photos';
+import { mesureRefusee, refuserMesure } from '../lib/mesure';
 import { C, S } from '../theme';
 import { Text } from '../components/Texte';
 
@@ -37,6 +39,29 @@ const SOURCES: { nom: string; usage: string; url?: string }[] = [
     url: 'https://www.naturalearthdata.com',
   },
 ];
+
+function Mesure() {
+  const [refus, setRefus] = useState(mesureRefusee);
+  return (
+    <Card>
+      <Titre>Mesure d’audience</Titre>
+      <P>
+        Knowtail compte les pages vues avec GoatCounter, pour savoir ce qui est utile. Sans cookie ni publicité : le service
+        reçoit la page consultée, le site de provenance, le type de navigateur, la taille d’écran et le pays, déduit de
+        l’adresse IP. Le contenu de vos fiches n’est jamais transmis.
+      </P>
+      <Bouton
+        label={refus ? 'Compter à nouveau mes visites' : 'Ne pas compter mes visites'}
+        variante="contour"
+        onPress={() => {
+          refuserMesure(!refus);
+          setRefus(!refus);
+        }}
+      />
+      {refus ? <P muted>Vos visites ne sont plus comptées sur ce navigateur.</P> : null}
+    </Card>
+  );
+}
 
 export default function Credits() {
   return (
@@ -85,6 +110,8 @@ export default function Credits() {
         ))}
       </Depliant>
 
+      <Mesure />
+
       <Card>
         <Titre>À propos</Titre>
         <P>
@@ -92,8 +119,8 @@ export default function Credits() {
           cités, qui restent la propriété de leurs titulaires.
         </P>
         <P>
-          Vos fiches, photos, favoris et prix restent dans votre navigateur : Knowtail ne les reçoit pas et n’utilise ni
-          compte ni outil de mesure d’audience.
+          Vos fiches, photos, favoris et prix restent dans votre navigateur : Knowtail ne les reçoit pas et ne demande pas
+          de compte.
         </P>
         <P>Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</P>
         <P muted>L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</P>
