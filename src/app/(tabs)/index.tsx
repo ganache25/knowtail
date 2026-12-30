@@ -1,10 +1,10 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { vibrer } from '../../components/fx';
 import { Verre } from '../../components/Illustrations';
-import { Chips, GrandTitre, Ligne, P, Page, Recherche } from '../../components/ui';
+import { Chips, GrandTitre, Ligne, Liste, P, Page, Recherche } from '../../components/ui';
 import { COCKTAILS } from '../../data/cocktails';
 import { CATEGORIES_IBA, COCKTAILS_HS, type CategorieIBA } from '../../data/cocktailsHorsSocle';
 import type { Methode } from '../../data/types';
@@ -12,7 +12,7 @@ import { BASES, basesDe, type Base } from '../../lib/bases';
 import { calculer, categorieDe } from '../../lib/calc';
 import { useFavoris } from '../../lib/store';
 import { normaliser } from '../../lib/texte';
-import { C, GRAND_ECRAN, S } from '../../theme';
+import { C, S } from '../../theme';
 
 
 type Partie = 'socle' | 'hors';
@@ -27,7 +27,6 @@ export default function Socle() {
   const [partie, setPartie] = useState<Partie>('socle');
   const [iba, setIba] = useState<FiltreIBA>('toutes');
   const [filtres, setFiltres] = useState(false);
-  const grand = useWindowDimensions().width >= GRAND_ECRAN;
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<FiltreCat>('tous');
   const [meth, setMeth] = useState<FiltreMeth>('toutes');
@@ -145,19 +144,18 @@ export default function Socle() {
       </View>
 
       {liste.length ? (
-        <View style={[s.liste, grand && s.listeGrande]}>
+        <Liste colonnes>
           {liste.map((c) => (
-            <View key={c.id} style={grand ? s.demi : undefined}>
               <Ligne
+                key={c.id}
                 visuel={<Verre verre={c.verre} couleur={c.couleur} decor={c.decor} taille={42} />}
                 titre={c.nom}
                 sousTitre={c.descripteurs}
                 droite={<Text style={s.tav}>{c.tavOfficiel ?? Math.round(calculer(c.ingredients, c.ratio).tav)} %</Text>}
                 onPress={() => router.push(`/cocktail/${c.id}`)}
               />
-            </View>
           ))}
-        </View>
+        </Liste>
       ) : (
         <P>
           {cat === 'favoris' && !favorisIci
@@ -171,7 +169,9 @@ export default function Socle() {
           ? 'Source : Socle des cocktails de référence, référentiel officiel des cocktails classiques (version finale 12-2024, édition 2025), qui remplace le carnet de cocktails contemporains de l’APEB.'
           : 'Source : liste officielle des cocktails de l’IBA (International Bartenders Association, iba-world.com), traduite en français. Les historiques sont rédigés pour Knowtail ; TAV et coûts calculés avec une mercuriale indicative.'}
       </P>
-      <Ligne titre="Sources et crédits" sousTitre="Documents, sites et photos utilisés" onPress={() => router.push('/credits')} />
+      <Liste>
+        <Ligne titre="Sources et crédits" sousTitre="Documents, sites et photos utilisés" onPress={() => router.push('/credits')} />
+      </Liste>
     </Page>
   );
 }
@@ -195,8 +195,5 @@ const s = StyleSheet.create({
   compte: { color: C.muted, fontSize: 14 },
   lien: { color: C.accent, fontSize: 14, fontWeight: '600', textDecorationLine: 'underline' },
   filtres: { gap: S.lg, paddingBottom: S.sm },
-  liste: { borderTopWidth: 1, borderTopColor: C.border },
-  listeGrande: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
-  demi: { width: '47.4%' },
   tav: { color: C.accent, fontSize: 16, fontVariant: ['tabular-nums'] },
 });

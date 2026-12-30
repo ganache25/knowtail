@@ -17,7 +17,7 @@ const FIXES: Record<string, InfosPage> = {
   '/fiches': { titre: 'Mes fiches', description: 'Créez vos fiches techniques de cocktails : TAV, coût matière et prix de vente calculés en direct, export PDF.' },
   '/culture': { titre: 'Culture', description: 'Culture produits, culture bar, matériel, maisons et marques, et guide du socle des cocktails.' },
   '/outils': { titre: 'Outils', description: 'Quiz, mercuriale personnelle et calculateurs pour le bar.' },
-  '/produits': { titre: 'Culture produits', description: 'Spiritueux, liqueurs, vins, bières et produits frais : histoire, élaboration, arômes, maisons et cartes.' },
+  '/produits': { titre: 'Culture produits', description: 'Spiritueux, liqueurs, vins, bières, produits frais et acides : histoire, élaboration, arômes, maisons et cartes.' },
   '/culture-bar': { titre: 'Culture bar', description: 'L’histoire du cocktail, ses grandes figures, ses bars mythiques, ses livres et le métier de barman.' },
   '/marques': { titre: 'Maisons et marques', description: 'Histoire, dates clés et marques des grandes sociétés du bar et des spiritueux.' },
   '/materiel': { titre: 'Matériel de bar', description: 'Outils et verres du bar illustrés : à quoi ils servent et comment s’en servir.' },
@@ -59,7 +59,7 @@ export function infosPage(chemin: string): InfosPage | null {
   }
   if (type === 'article') {
     const a = ARTICLES.find((x) => x.id === id);
-    return a ? { titre: a.titre, description: a.accroche } : null;
+    return a ? { titre: id === 'acides' ? 'Les acides au bar : goût et dosage' : a.titre, description: a.accroche } : null;
   }
   return null;
 }

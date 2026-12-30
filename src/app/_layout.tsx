@@ -4,9 +4,10 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { Platform, View } from 'react-native';
 
+import { BoutonRetour } from '../components/EnteteScene';
 import { MenuHaut } from '../components/MenuHaut';
 import { infosPage, titreComplet } from '../lib/titres';
-import { C, F } from '../theme';
+import { C } from '../theme';
 
 const theme = {
   ...DefaultTheme,
@@ -36,27 +37,14 @@ export default function RootLayout() {
           headerStyle: { backgroundColor: C.bg },
           headerShadowVisible: false,
           headerTintColor: C.accent,
-          headerTitleStyle: { color: C.text, fontFamily: F.display, fontSize: 20 },
-          headerBackTitle: 'Retour',
+          title: '',
+          headerBackVisible: false,
+          headerLeft: () => <BoutonRetour />,
           contentStyle: { backgroundColor: C.bg },
           animation: 'slide_from_right',
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="cocktail/[id]" options={{ title: '' }} />
-        <Stack.Screen name="fiche/[id]" options={{ title: '' }} />
-        <Stack.Screen name="editeur" options={{ title: 'Fiche technique', animation: 'slide_from_bottom' }} />
-        <Stack.Screen name="alcool/[id]" options={{ title: '' }} />
-        <Stack.Screen name="article/[id]" options={{ title: '' }} />
-        <Stack.Screen name="produits" options={{ title: '' }} />
-        <Stack.Screen name="culture-bar" options={{ title: '' }} />
-        <Stack.Screen name="marques" options={{ title: '' }} />
-        <Stack.Screen name="materiel" options={{ title: '' }} />
-        <Stack.Screen name="credits" options={{ title: '' }} />
-        <Stack.Screen name="guide" options={{ title: '' }} />
-        <Stack.Screen name="+not-found" options={{ title: '' }} />
-        <Stack.Screen name="outils/quiz" options={{ title: 'Quiz' }} />
-        <Stack.Screen name="outils/calculs" options={{ title: 'Calculateurs' }} />
-        <Stack.Screen name="outils/mercuriale" options={{ title: 'Ma mercuriale' }} />
+        <Stack.Screen name="editeur" options={{ animation: 'slide_from_bottom' }} />
       </Stack>
     </ThemeProvider>
   );

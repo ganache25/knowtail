@@ -3,10 +3,9 @@ import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
 
-import { Anneau, Bulles, Confettis, Degrade } from '../../components/fx';
-import { Apparition, Bouton, Card, Chips, Hero, Ligne, Liste, P, Page, Tag, Titre, Touche } from '../../components/ui';
+import { Apparition, Bouton, Card, Chips, GrandTitre, Ligne, Liste, P, Page, Tag, Titre, Touche } from '../../components/ui';
 import { THEMES, genererQuiz, type Question, type Theme } from '../../lib/quiz';
-import { C, DEGRADE_SCENE, F, R, S } from '../../theme';
+import { C, F, R, S } from '../../theme';
 
 const NOMBRES = ['10', '20', '30', '50'];
 
@@ -41,11 +40,7 @@ export default function Quiz() {
   if (!questions) {
     return (
       <Page key="accueil">
-        <Hero
-          surtitre="Quiz"
-          titre="Testez vos connaissances"
-          texte="Cocktails, produits, matériel, histoire, lexique et marques : choisissez un thème ou mélangez tout. Les questions et les réponses proposées changent à chaque partie."
-        />
+        <GrandTitre sousTitre="Choisissez un thème ou mélangez tout. Les questions et les réponses proposées changent à chaque partie.">Quiz</GrandTitre>
         <Card>
           <Titre>Thème</Titre>
           <Chips<Theme> valeur={theme} onChange={setTheme} options={THEMES} />
@@ -72,15 +67,9 @@ export default function Quiz() {
     return (
       <Page key="resultat">
         <View style={s.resultat}>
-          <Degrade couleurs={DEGRADE_SCENE} style={StyleSheet.absoluteFill} />
-          <Bulles nombre={8} />
-          {score >= total * 0.7 ? <Confettis /> : null}
-          <Anneau fraction={score / total}>
-            <Text style={s.score}>
-              {score}
-              <Text style={s.scoreSur}> / {total}</Text>
-            </Text>
-          </Anneau>
+          <Text style={s.score}>
+            {score} / {total}
+          </Text>
           <Text style={s.verdict}>
             {score === total
               ? 'Sans faute : bravo.'
@@ -96,7 +85,6 @@ export default function Quiz() {
               {aRevoir.map((x) => (
                 <Ligne
                   key={x.sujet + x.enonce}
-                  icone="refresh"
                   texteEntier
                   titre={x.sujet}
                   sousTitre={x.explication ? `${x.enonce} → ${x.bonne}. ${x.explication}` : `${x.enonce} → ${x.bonne}`}
@@ -192,19 +180,18 @@ export default function Quiz() {
 }
 
 const s = StyleSheet.create({
-  correction: { backgroundColor: C.cardAlt, borderRadius: R.md, padding: S.md + 2, gap: 4 },
+  correction: { borderTopWidth: 1, borderTopColor: C.border, paddingTop: S.md, gap: 4 },
   correctionTitre: { color: C.text, fontSize: 15, fontWeight: '700' },
   correctionTxt: { color: C.text, fontSize: 14, lineHeight: 20 },
   correctionSource: { color: C.muted, fontSize: 12 },
-  resultat: { borderRadius: R.lg + 6, overflow: 'hidden', alignItems: 'center', paddingVertical: S.xl + 6, paddingHorizontal: S.lg, gap: S.md },
-  score: { color: '#FFFFFF', fontFamily: F.display, fontSize: 40 },
-  scoreSur: { color: '#F3D5DD', fontSize: 18 },
-  verdict: { color: '#F6E3E8', fontSize: 15, textAlign: 'center' },
+  resultat: { gap: S.xs },
+  score: { color: C.accent, fontFamily: F.display, fontSize: 64, lineHeight: 72 },
+  verdict: { color: C.text, fontSize: 17, lineHeight: 24 },
   compteur: { color: C.muted, fontSize: 13, fontWeight: '600' },
-  barre: { height: 8, borderRadius: 4, backgroundColor: C.accentDark, overflow: 'hidden' },
-  barrePleine: { height: 8, borderRadius: 4, backgroundColor: C.accent },
-  rubrique: { color: C.accent, fontSize: 12, fontWeight: '800', letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 6 },
-  enonce: { color: C.text, fontSize: 20, lineHeight: 28, fontWeight: '700' },
+  barre: { height: 4, backgroundColor: C.accentDark, overflow: 'hidden' },
+  barrePleine: { height: 4, backgroundColor: C.accent },
+  rubrique: { color: C.accent, fontSize: 14, fontWeight: '600' },
+  enonce: { color: C.text, fontFamily: F.display, fontSize: 24, lineHeight: 31 },
   choix: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -212,7 +199,7 @@ const s = StyleSheet.create({
     gap: S.md,
     backgroundColor: C.card,
     borderRadius: R.md,
-    borderWidth: 1.5,
+    borderWidth: 1,
     borderColor: C.border,
     paddingVertical: 15,
     paddingHorizontal: S.lg,

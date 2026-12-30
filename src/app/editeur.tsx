@@ -1,10 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Verre } from '../components/Illustrations';
-import { Bouton, Card, Champ, ChampNombre, Chips, P, Page, Recherche, Titre, st } from '../components/ui';
+import { GrandTitre, Bouton, Card, Champ, ChampNombre, Chips, P, Page, Recherche, Titre, st } from '../components/ui';
 import { FICHE_PAR_ID } from '../data/tousCocktails';
 import { FAMILLES_PRODUITS, UNITES, type Produit } from '../data/produits';
 import {
@@ -20,7 +20,7 @@ import {
 import { calculer, euro, nombre, techniqueType } from '../lib/calc';
 import { appliquerMercuriale, enregistrerFiche, nouvelId, useFiches, useMercuriale } from '../lib/store';
 import { normaliser } from '../lib/texte';
-import { C, F, S } from '../theme';
+import { C, F, R, S } from '../theme';
 
 const vierge = (): Fiche => ({
   id: nouvelId(),
@@ -289,7 +289,7 @@ export default function Editeur() {
           <Bouton label="Enregistrer la fiche" icone="checkmark" onPress={() => void enregistrer()} />
         </View>
       }>
-      <Stack.Screen options={{ title: id ? 'Modifier la fiche' : 'Nouvelle fiche' }} />
+      <GrandTitre>{id ? 'Modifier la fiche' : 'Nouvelle fiche'}</GrandTitre>
 
       <Card>
         <Champ label="Nom du cocktail" value={fiche.nom} onChangeText={(nom) => maj({ nom })} placeholder="Ex. : Basilic Collins" />
@@ -461,14 +461,14 @@ function Resume({ label, valeur }: { label: string; valeur: string }) {
 }
 
 const s = StyleSheet.create({
-  ing: { backgroundColor: C.cardAlt, borderRadius: 18, padding: S.md + 2, gap: S.sm },
+  ing: { borderBottomWidth: 1, borderBottomColor: C.border, paddingBottom: S.md + 2, gap: S.sm },
   ingTete: { flexDirection: 'row', alignItems: 'center', gap: S.sm },
   ingNom: { flex: 1, color: C.text, fontSize: 16, fontWeight: '600', paddingVertical: 4 },
   ingCorps: { flexDirection: 'row', alignItems: 'center', gap: S.sm },
   rond: {
     width: 40,
     height: 40,
-    borderRadius: 20,
+    borderRadius: R.sm,
     borderWidth: 1,
     borderColor: C.border,
     alignItems: 'center',
@@ -481,7 +481,7 @@ const s = StyleSheet.create({
     gap: 4,
     paddingHorizontal: 12,
     height: 40,
-    borderRadius: 20,
+    borderRadius: R.sm,
     borderWidth: 1,
     borderColor: C.border,
     backgroundColor: C.card,
@@ -492,7 +492,7 @@ const s = StyleSheet.create({
   detailLabel: { color: C.muted, fontSize: 12 },
   petit: { paddingVertical: 5, fontSize: 14, width: 68, minWidth: 0, flexGrow: 0 },
   compteur: { color: C.muted, fontSize: 12 },
-  teinte: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, borderColor: C.border },
+  teinte: { width: 36, height: 36, borderRadius: R.sm, borderWidth: 1, borderColor: C.border },
   teinteActive: { borderWidth: 3, borderColor: C.accent },
   lien: { color: C.accent, fontSize: 13, fontWeight: '600' },
   ratio: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: S.md },
@@ -507,8 +507,8 @@ const s = StyleSheet.create({
     maxWidth: 720,
     maxHeight: '88%',
     backgroundColor: C.card,
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    borderTopLeftRadius: R.lg,
+    borderTopRightRadius: R.lg,
     padding: S.lg,
     gap: S.md,
   },

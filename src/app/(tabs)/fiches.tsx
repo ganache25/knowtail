@@ -1,10 +1,9 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Platform } from 'react-native';
 
 import { BoutonPdf } from '../../components/BoutonPdf';
 import { Verre } from '../../components/Illustrations';
-import { Compteur } from '../../components/fx';
 import { Bouton, Card, GrandTitre, Ligne, Liste, P, Page, Recherche, Tag, Titre } from '../../components/ui';
 import { FICHE_PAR_ID } from '../../data/tousCocktails';
 import { LIB_METHODE } from '../../data/types';
@@ -12,7 +11,6 @@ import { calculer, euro } from '../../lib/calc';
 import { exporterCarte } from '../../lib/pdf';
 import { restaurerSauvegarde, telechargerSauvegarde } from '../../lib/sauvegarde';
 import { useFiches } from '../../lib/store';
-import { C, F, R, S } from '../../theme';
 import { normaliser } from '../../lib/texte';
 
 export default function MesFiches() {
@@ -54,20 +52,9 @@ export default function MesFiches() {
         </Card>
       ) : (
         <>
-          <View style={st.tuiles}>
-            <View style={st.tuile}>
-              <Compteur valeur={fiches.length} style={st.valeur} />
-              <Text style={st.label}>fiche{fiches.length > 1 ? 's' : ''}</Text>
-            </View>
-            <View style={st.tuile}>
-              <Compteur valeur={moyennes.cout} decimales={2} suffixe=" €" style={st.valeur} />
-              <Text style={st.label}>coût moyen HT</Text>
-            </View>
-            <View style={st.tuile}>
-              <Compteur valeur={moyennes.tav} suffixe=" %" style={st.valeur} />
-              <Text style={st.label}>TAV moyen</Text>
-            </View>
-          </View>
+          <P muted>
+            {`${fiches.length} fiche${fiches.length > 1 ? 's' : ''} · coût moyen ${euro(moyennes.cout)} HT · TAV moyen ${Math.round(moyennes.tav)} %`}
+          </P>
           <BoutonPdf label="Exporter la carte (PDF)" exporter={() => exporterCarte(fiches)} />
           {fiches.length > 5 ? <Recherche valeur={q} onChange={setQ} placeholder="Rechercher dans mes fiches…" /> : null}
           <Liste>
@@ -120,10 +107,3 @@ function Sauvegarde() {
     </Card>
   );
 }
-
-const st = StyleSheet.create({
-  tuiles: { flexDirection: 'row', gap: S.sm + 2 },
-  tuile: { flex: 1, backgroundColor: C.card, borderRadius: R.md + 2, paddingVertical: S.lg, alignItems: 'center', gap: 2 },
-  valeur: { color: C.accent, fontFamily: F.display, fontSize: 24 },
-  label: { color: C.muted, fontSize: 12 },
-});

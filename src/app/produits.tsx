@@ -4,6 +4,7 @@ import { Image, View } from 'react-native';
 
 import { Bouteille } from '../components/Illustrations';
 import { Card, Chips, GrandTitre, Ligne, Liste, P, Page, Recherche, Titre } from '../components/ui';
+import { ACIDES } from '../data/acides';
 import { ALCOOLS, ARTICLES, FAMILLES_ALCOOLS } from '../data/alcools';
 import { PHOTOS } from '../data/photos';
 import { NIVEAUX, choisirNiveauDetail, useNiveauDetail, type NiveauDetail } from '../lib/store';
@@ -28,12 +29,16 @@ export default function CultureProduits() {
     [n],
   );
   const articles = useMemo(
-    () => ARTICLES.filter((a) => !n || normaliser([a.titre, ...a.sections.map((s) => s.titre)].join(' ')).includes(n)),
+    () => ARTICLES.filter((a) => a.id !== 'acides' && (!n || normaliser([a.titre, ...a.sections.map((s) => s.titre)].join(' ')).includes(n))),
+    [n],
+  );
+  const acides = useMemo(
+    () => ACIDES.filter((a) => !n || normaliser(`acides ${a.nom} ${a.code} ${a.accroche} ${a.sources}`).includes(n)),
     [n],
   );
 
   return (
-    <Page>
+    <Page large>
       <GrandTitre sousTitre="Histoire, élaboration, arômes et repères pour chaque famille de produits.">Culture produits</GrandTitre>
       <Card>
         <Titre>Niveau de détail des fiches</Titre>
@@ -49,12 +54,11 @@ export default function CultureProduits() {
       {articles.length ? (
         <View style={{ gap: S.md }}>
           <Titre>Les bases</Titre>
-          <Liste>
+          <Liste colonnes>
             {articles.map((a, k) => (
               <Ligne
                 key={a.id}
                 delai={Math.min(k, 8) * 35}
-                icone={a.icone}
                 titre={a.titre}
                 sousTitre={a.accroche}
                 onPress={() => router.push(`/article/${a.id}`)}
@@ -70,13 +74,13 @@ export default function CultureProduits() {
         return (
           <View key={fam} style={{ gap: S.md }}>
             <Titre>{fam}</Titre>
-            <Liste>
+            <Liste colonnes>
               {items.map((a) => (
                 <Ligne
                   key={a.id}
                   visuel={
                     PHOTOS[`p-${a.id}`] ? (
-                      <Image source={PHOTOS[`p-${a.id}`].image} style={{ width: 46, height: 46, borderRadius: 23 }} resizeMode="cover" />
+                      <Image source={PHOTOS[`p-${a.id}`].image} style={{ width: 40, height: 48, borderRadius: 2 }} resizeMode="cover" />
                     ) : (
                       <Bouteille couleur={a.couleur} taille={24} />
                     )
@@ -91,7 +95,25 @@ export default function CultureProduits() {
         );
       })}
 
-      {!alcools.length && !articles.length ? (
+      {acides.length ? (
+        <View style={{ gap: S.md }}>
+          <Titre>Les acides</Titre>
+          <Liste colonnes>
+            {n ? null : (
+              <Ligne
+                titre="Comprendre et doser"
+                sousTitre="Acidité des jus, solutions à préparer, règles de sécurité"
+                onPress={() => router.push('/article/acides')}
+              />
+            )}
+            {acides.map((a) => (
+              <Ligne key={a.id} titre={a.nom} sousTitre={a.accroche} onPress={() => router.push(`/article/acides?acide=${a.id}`)} />
+            ))}
+          </Liste>
+        </View>
+      ) : null}
+
+      {!alcools.length && !articles.length && !acides.length ? (
         <Card>
           <P>Aucun résultat pour cette recherche.</P>
         </Card>

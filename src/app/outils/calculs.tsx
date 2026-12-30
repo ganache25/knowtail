@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Card, ChampNombre, Chips, P, Page, Titre } from '../../components/ui';
+import { Card, ChampNombre, Chips, GrandTitre, P, Page, Titre } from '../../components/ui';
 import { euro, nombre } from '../../lib/calc';
 import { C, S } from '../../theme';
 
@@ -45,6 +45,7 @@ export default function Calculs() {
 
   return (
     <Page>
+      <GrandTitre sousTitre="Coût d’une dose, prix de vente et conversions.">Calculateurs</GrandTitre>
       <Card>
         <Titre>Coût d’une dose</Titre>
         <Champ label="Prix d’achat de la bouteille (€ HT)" valeur={prix} onChange={setPrix} />
@@ -110,7 +111,7 @@ export default function Calculs() {
 const s = StyleSheet.create({
   champ: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: S.md, flexWrap: 'wrap' },
   champLabel: { color: C.text, fontSize: 15, flex: 1, minWidth: 150 },
-  bloc: { backgroundColor: C.cardAlt, borderRadius: 18, padding: S.lg, gap: S.sm + 2 },
+  bloc: { borderTopWidth: 1, borderBottomWidth: 1, borderColor: C.accent, paddingVertical: S.md, gap: S.sm + 2 },
   resultat: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: S.md },
   resLabel: { color: C.muted, fontSize: 14, flex: 1 },
   resValeur: { color: C.text, fontSize: 16, fontWeight: '700', fontVariant: ['tabular-nums'] },

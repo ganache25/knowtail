@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Bouton, Card, Champ, ChampNombre, Chips, P, Page, Recherche, Titre, confirmer } from '../../components/ui';
+import { Bouton, Card, Champ, ChampNombre, Chips, GrandTitre, P, Page, Recherche, Titre, confirmer } from '../../components/ui';
 import { FAMILLES_PRODUITS, PRODUIT_PAR_ID, type Produit } from '../../data/produits';
 import {
   ajouterProduit,
@@ -97,6 +97,7 @@ export default function MaMercuriale() {
 
   return (
     <Page>
+      <GrandTitre>Ma mercuriale</GrandTitre>
       <P muted>
         Les prix indicatifs viennent de la mercuriale du socle. Remplacez-les par vos prix d’achat HT : ils seront
         utilisés pour chaque nouvel ingrédient ajouté à une fiche et pour les revisites. Les fiches déjà enregistrées

@@ -1,12 +1,11 @@
 // Fiche de l'ABF (classeur « Liste des produits », 2020) rattachée à un produit, transcrite depuis le
 // classeur : sections dépliantes, étapes numérotées, listes et tableaux.
 
-import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
 import abf from '../data/abf.json';
-import { C, R, S } from '../theme';
-import { Card, Depliant, P, Tag, Titre } from './ui';
+import { C, F, S } from '../theme';
+import { Card, Depliant, P, Titre } from './ui';
 
 type Bloc =
   | { t: 'p'; texte: string }
@@ -48,9 +47,7 @@ function Blocs({ blocs }: { blocs: Bloc[] }) {
         if (b.t === 'etape')
           return (
             <View key={k} style={s.etape}>
-              <View style={s.num}>
-                <Text style={s.numTxt}>{b.n}</Text>
-              </View>
+              <Text style={s.num}>{b.n}</Text>
               <View style={{ flex: 1, gap: 6 }}>
                 <Texte texte={b.texte} />
                 {b.sous.map((x, j) => (
@@ -64,7 +61,7 @@ function Blocs({ blocs }: { blocs: Bloc[] }) {
           );
         return (
           <View key={k} style={s.table}>
-            <View style={[s.ligne, s.entete]}>
+            <View style={s.ligne}>
               {b.entete.map((c, j) => (
                 <Text key={j} style={[s.cellule, s.enteteTxt, j === 0 && s.premiere]}>
                   {c}
@@ -72,7 +69,7 @@ function Blocs({ blocs }: { blocs: Bloc[] }) {
               ))}
             </View>
             {b.lignes.map((l, j) => (
-              <View key={j} style={[s.ligne, j % 2 === 1 && { backgroundColor: C.cardAlt }]}>
+              <View key={j} style={s.ligne}>
                 {b.entete.map((_, c) => (
                   <Text key={c} style={[s.cellule, c === 0 && s.premiere]}>
                     {l[c] ?? ''}
@@ -106,10 +103,7 @@ export function AbfView({ id }: { id: string }) {
       </View>
       {f.aVerifier?.length ? (
         <View style={s.alerte}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: S.sm }}>
-            <Ionicons name="alert-circle" size={18} color={C.accent} />
-            <Text style={s.alerteTitre}>À vérifier ou mis à jour depuis 2020</Text>
-          </View>
+          <Text style={s.alerteTitre}>À vérifier ou mis à jour depuis 2020</Text>
           {f.aVerifier.map((x) => (
             <View key={x} style={s.puce}>
               <Text style={s.point}>•</Text>
@@ -127,15 +121,13 @@ const s = StyleSheet.create({
   cle: { color: C.accent, fontWeight: '700' },
   puce: { flexDirection: 'row', gap: S.sm },
   point: { color: C.accent, fontSize: 15, lineHeight: 22, width: 10 },
-  etape: { flexDirection: 'row', gap: S.md, alignItems: 'flex-start' },
-  num: { width: 26, height: 26, borderRadius: 13, backgroundColor: C.accentDark, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
-  numTxt: { color: C.accent, fontSize: 13, fontWeight: '700' },
-  table: { borderRadius: R.sm, overflow: 'hidden', borderWidth: 1, borderColor: C.border },
-  ligne: { flexDirection: 'row' },
-  entete: { backgroundColor: C.accentDark },
+  etape: { flexDirection: 'row', gap: S.md, alignItems: 'baseline' },
+  num: { color: C.accent, fontFamily: F.display, fontSize: 19, width: 24 },
+  table: { borderTopWidth: 1, borderTopColor: C.accent },
+  ligne: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: C.border },
   enteteTxt: { color: C.accent, fontWeight: '700' },
   cellule: { flex: 1, color: C.text, fontSize: 13, lineHeight: 18, paddingVertical: 7, paddingHorizontal: 8 },
   premiere: { flex: 1.3, fontWeight: '600' },
-  alerte: { backgroundColor: C.accentDark, borderRadius: R.md, padding: S.md + 2, gap: S.sm },
+  alerte: { borderTopWidth: 1, borderTopColor: C.accent, paddingTop: S.md, gap: S.sm },
   alerteTitre: { color: C.accent, fontSize: 14, fontWeight: '700' },
 });

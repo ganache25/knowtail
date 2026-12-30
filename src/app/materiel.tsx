@@ -7,7 +7,7 @@ import { Card, Chip, Chips, GrandTitre, P, Page, Recherche, Rubriques, Tag, Titr
 import { COCKTAILS } from '../data/cocktails';
 import { ENTRETIEN, GROUPES_OUTILS, OUTILS, VERRERIE_DETAIL } from '../data/materiel';
 import { normaliser } from '../lib/texte';
-import { C, F, R, S } from '../theme';
+import { C, F, S } from '../theme';
 
 type Vue = 'outils' | 'verres';
 
@@ -33,8 +33,8 @@ export default function Materiel() {
         valeur={vue}
         onChange={setVue}
         options={[
-          { v: 'outils', l: `Outils (${OUTILS.length})`, icone: 'construct' },
-          { v: 'verres', l: `Verrerie (${VERRERIE_DETAIL.length})`, icone: 'wine' },
+          { v: 'outils', l: `Outils (${OUTILS.length})` },
+          { v: 'verres', l: `Verrerie (${VERRERIE_DETAIL.length})` },
         ]}
       />
       <Recherche valeur={q} onChange={setQ} placeholder={vue === 'outils' ? 'Shaker, passoire, jigger…' : 'Coupe, highball, flûte…'} />
@@ -59,10 +59,10 @@ export default function Materiel() {
                       </View>
                     </View>
                     <P>{o.usage}</P>
-                    <View style={s.conseil}>
-                      <Text style={s.conseilTitre}>Le conseil</Text>
-                      <Text style={s.conseilTxt}>{o.conseil}</Text>
-                    </View>
+                    <Text style={s.conseil}>
+                      <Text style={s.conseilTitre}>Conseil : </Text>
+                      {o.conseil}
+                    </Text>
                   </Card>
                 ))}
               </View>
@@ -115,11 +115,10 @@ export default function Materiel() {
 
 const s = StyleSheet.create({
   tete: { flexDirection: 'row', alignItems: 'center', gap: S.md },
-  visuel: { width: 84, height: 84, borderRadius: R.md, backgroundColor: C.accentDark, alignItems: 'center', justifyContent: 'center' },
+  visuel: { width: 72, height: 72, alignItems: 'center', justifyContent: 'center' },
   nom: { color: C.text, fontFamily: F.display, fontSize: 22, lineHeight: 26 },
-  alias: { color: C.muted, fontSize: 13, fontStyle: 'italic' },
-  role: { color: C.accent, fontSize: 14, fontWeight: '700', lineHeight: 19 },
-  conseil: { backgroundColor: C.cardAlt, borderRadius: R.sm + 2, padding: S.md, gap: 2 },
-  conseilTitre: { color: C.accent, fontSize: 12, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' },
-  conseilTxt: { color: C.text, fontSize: 14, lineHeight: 20 },
+  alias: { color: C.muted, fontSize: 13 },
+  role: { color: C.muted, fontSize: 15, lineHeight: 21 },
+  conseil: { color: C.text, fontSize: 15, lineHeight: 23 },
+  conseilTitre: { color: C.accent, fontWeight: '700' },
 });

@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 
-import { Card, GrandTitre, Hero, Ligne, Liste, P, Page } from '../../components/ui';
+import { Card, GrandTitre, Ligne, Liste, P, Page } from '../../components/ui';
 import { useFiches, useMercuriale } from '../../lib/store';
 
 export default function Outils() {
@@ -13,16 +13,13 @@ export default function Outils() {
     <Page onglet>
       <GrandTitre sousTitre="S’entraîner, chiffrer, convertir.">Outils</GrandTitre>
 
-      <Hero
-        surtitre="Quiz"
-        titre="Testez vos connaissances"
-        texte="Socle, classiques IBA, produits, matériel, culture bar, histoire, lexique et marques : choisissez le thème et le nombre de questions.">
-        <Ligne icone="school" titre="Lancer le quiz" sousTitre="Huit thèmes, de 10 à 50 questions" onPress={() => router.push('/outils/quiz')} />
-      </Hero>
-
       <Liste>
         <Ligne
-          icone="pricetags"
+          titre="Quiz"
+          sousTitre="Cocktails, produits, matériel, histoire, marques : huit thèmes, de 10 à 50 questions"
+          onPress={() => router.push('/outils/quiz')}
+        />
+        <Ligne
           titre="Ma mercuriale"
           sousTitre={
             personnalises
@@ -32,19 +29,16 @@ export default function Outils() {
           onPress={() => router.push('/outils/mercuriale')}
         />
         <Ligne
-          icone="calculator"
           titre="Calculateurs"
           sousTitre="Coût d’une dose, prix de vente, conversions ml · cl · oz"
           onPress={() => router.push('/outils/calculs')}
         />
         <Ligne
-          icone="add-circle"
           titre="Nouvelle fiche technique"
           sousTitre={fiches.length ? `${fiches.length} fiche${fiches.length > 1 ? 's' : ''} enregistrée${fiches.length > 1 ? 's' : ''}` : 'TAV, coût et prix calculés en direct'}
           onPress={() => router.push('/editeur')}
         />
         <Ligne
-          icone="book"
           titre="Sources et crédits"
           sousTitre="Documents, sites et photos utilisés par Knowtail"
           onPress={() => router.push('/credits')}

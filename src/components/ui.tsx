@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Children, useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Alert,
   Animated,
@@ -12,6 +12,7 @@ import {
   Text,
   TextInput,
   UIManager,
+  useWindowDimensions,
   View,
   type StyleProp,
   type TextInputProps,
@@ -20,8 +21,13 @@ import {
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { C, F, LARGEUR, R, S } from '../theme';
+import { C, F, GRAND_ECRAN, LARGEUR, R, S } from '../theme';
 import { vibrer } from './fx';
+
+/** Espaces insécables du français : « : ; ! ? » » % € » ne passent jamais seuls à la ligne. */
+export const fr = <T,>(x: T): T | string =>
+  typeof x === 'string' ? x.replace(/ ([:;!?»%€])/g, '\u00A0$1').replace(/« /g, '«\u00A0') : x;
+const frTout = (x: ReactNode) => (Array.isArray(x) ? Children.map(x, fr) : fr(x));
 
 export type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -119,7 +125,6 @@ export function Page({
   large?: boolean;
 }) {
   const insets = useSafeAreaInsets();
-  const colonne = [st.colonne, large && { maxWidth: LARGEUR }];
   return (
     <View style={st.page}>
       <Animated.ScrollView
@@ -136,11 +141,15 @@ export function Page({
         keyboardShouldPersistTaps="handled"
         automaticallyAdjustKeyboardInsets
         showsVerticalScrollIndicator={false}>
-        <View style={colonne}>{children}</View>
+        <View style={st.colonne}>
+          <View style={[st.contenu, large && { maxWidth: LARGEUR }]}>{children}</View>
+        </View>
       </Animated.ScrollView>
       {footer ? (
         <View style={[st.footer, { paddingBottom: S.md + insets.bottom }]}>
-          <View style={colonne}>{footer}</View>
+          <View style={st.colonne}>
+            <View style={[st.contenu, large && { maxWidth: LARGEUR }]}>{footer}</View>
+          </View>
         </View>
       ) : null}
     </View>
@@ -165,13 +174,13 @@ export function GrandTitre({ children, sousTitre }: { children: ReactNode; sousT
   return (
     <View style={{ gap: S.xs }}>
       <Text style={st.grandTitre}>{children}</Text>
-      {sousTitre ? <Text style={st.sousTitre}>{sousTitre}</Text> : null}
+      {sousTitre ? <Text style={st.sousTitre}>{fr(sousTitre)}</Text> : null}
     </View>
   );
 }
 
 export function P({ children, muted }: { children: ReactNode; muted?: boolean }) {
-  return <Text style={[st.p, muted && st.pMuted]}>{children}</Text>;
+  return <Text style={[st.p, muted && st.pMuted]}>{frTout(children)}</Text>;
 }
 
 export function Chip({
@@ -221,12 +230,9 @@ export function Chips<T extends string>({
   return <View style={st.chipsWrap}>{items}</View>;
 }
 
-export function Tag({ children, ton = 'accent' }: { children: ReactNode; ton?: 'accent' | 'neutre' }) {
-  return (
-    <View style={[st.tag, ton === 'neutre' && { backgroundColor: C.cardAlt }]}>
-      <Text style={[st.tagTxt, ton === 'neutre' && { color: C.muted }]}>{children}</Text>
-    </View>
-  );
+/** Précision courte en texte simple : date, lieu, contenance. */
+export function Tag({ children }: { children: ReactNode }) {
+  return <Text style={st.tag}>{children}</Text>;
 }
 
 export function Bouton({
@@ -335,8 +341,9 @@ export function Recherche({
   onChange: (t: string) => void;
   placeholder: string;
 }) {
+  const [actif, setActif] = useState(false);
   return (
-    <View style={st.recherche}>
+    <View style={[st.recherche, actif && { borderColor: C.accent }]}>
       <Ionicons name="search" size={18} color={C.accent} />
       <TextInput
         value={valeur}
@@ -344,6 +351,9 @@ export function Recherche({
         placeholder={placeholder}
         placeholderTextColor={C.muted}
         style={st.rechercheInput}
+        accessibilityLabel={placeholder}
+        onFocus={() => setActif(true)}
+        onBlur={() => setActif(false)}
         autoCorrect={false}
       />
       {valeur ? (
@@ -390,7 +400,7 @@ export function Ligne({
           </Text>
           {sousTitre ? (
             <Text style={st.ligneSous} numberOfLines={texteEntier ? undefined : 2}>
-              {sousTitre}
+              {fr(sousTitre)}
             </Text>
           ) : null}
         </View>
@@ -400,8 +410,62 @@ export function Ligne({
   );
 }
 
-export function Liste({ children }: { children: ReactNode }) {
-  return <View style={st.liste}>{children}</View>;
+/** Liste entre filets ; « colonnes » la répartit sur deux colonnes sur grand écran. */
+export function Liste({ children, colonnes }: { children: ReactNode; colonnes?: boolean }) {
+  const deux = useGrandEcran() && colonnes;
+  return (
+    <View style={[st.liste, deux && st.listeDeux]}>
+      {Children.map(children, (c) => (c ? <View style={[st.rang, deux && { width: '47.4%' }]}>{c}</View> : null))}
+    </View>
+  );
+}
+
+export const useGrandEcran = () => useWindowDimensions().width >= GRAND_ECRAN;
+
+/** Deux colonnes sur grand écran, l'une sous l'autre sur téléphone. */
+export function Colonnes({ gauche, droite }: { gauche: ReactNode; droite: ReactNode }) {
+  const grand = useGrandEcran();
+  if (!grand)
+    return (
+      <>
+        {gauche}
+        {droite}
+      </>
+    );
+  return (
+    <View style={{ flexDirection: 'row', gap: 56, alignItems: 'flex-start' }}>
+      <View style={st.moitie}>{gauche}</View>
+      <View style={st.moitie}>{droite}</View>
+    </View>
+  );
+}
+
+/** Étapes numérotées, chiffres en serif. */
+export function Etapes({ items }: { items: string[] }) {
+  return (
+    <View style={{ gap: S.sm + 2 }}>
+      {items.map((e, k) => (
+        <View key={k} style={{ flexDirection: 'row', gap: S.md, alignItems: 'baseline' }}>
+          <Text style={st.etapeNum}>{k + 1}</Text>
+          <Text style={[st.p, { flex: 1 }]}>{fr(e)}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** Tableau à deux colonnes : libellé, valeur. */
+export function Paires({ items }: { items: readonly (readonly [string, string])[] }) {
+  return (
+    <View>
+      {items.map(([l, v], k) => (
+        <View key={l} style={[st.paire, k === items.length - 1 && { borderBottomWidth: 0 }]}>
+          <Text style={st.paireLabel}>{l}</Text>
+          <Text style={st.paireValeur}>{fr(v)}</Text>
+        </View>
+      ))}
+    </View>
+  );
 }
 
 export function Depliant({
@@ -448,31 +512,9 @@ export function Rubriques({ items }: { items: { titre: string; texte: string }[]
       {items.map((r) => (
         <View key={r.titre} style={{ gap: 3 }}>
           <Text style={st.rubriqueTitre}>{r.titre}</Text>
-          <Text style={st.p}>{r.texte}</Text>
+          <Text style={st.p}>{fr(r.texte)}</Text>
         </View>
       ))}
-    </View>
-  );
-}
-
-/** Bloc d'accroche bordeaux en tête d'écran. */
-export function Hero({
-  surtitre,
-  titre,
-  texte,
-  children,
-}: {
-  surtitre?: string;
-  titre: string;
-  texte?: string;
-  children?: ReactNode;
-}) {
-  return (
-    <View style={st.hero}>
-      {surtitre ? <Text style={st.heroSur}>{surtitre}</Text> : null}
-      <Text style={st.heroTitre}>{titre}</Text>
-      {texte ? <Text style={st.heroTexte}>{texte}</Text> : null}
-      {children}
     </View>
   );
 }
@@ -492,7 +534,15 @@ export function confirmer(titre: string, message: string, action: () => void, li
 export const st = StyleSheet.create({
   page: { flex: 1, backgroundColor: C.bg },
   pageContent: { padding: S.lg + 2, paddingBottom: S.xl * 2, alignItems: 'center' },
-  colonne: { width: '100%', maxWidth: 720, gap: S.lg + 2 },
+  colonne: { width: '100%', maxWidth: LARGEUR },
+  // Texte suivi : largeur de lecture, aligné à gauche sous le logo.
+  contenu: { width: '100%', maxWidth: 720, gap: S.lg + 2 },
+  moitie: { flex: 1, minWidth: 0, gap: S.lg + 2 },
+  listeDeux: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
+  etapeNum: { color: C.accent, fontFamily: F.display, fontSize: 19, width: 24 },
+  paire: { flexDirection: 'row', alignItems: 'baseline', gap: S.md, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.border },
+  paireLabel: { color: C.muted, fontSize: 14, lineHeight: 20, flex: 1 },
+  paireValeur: { color: C.text, fontSize: 15, lineHeight: 21, flex: 1.7 },
   footer: {
     backgroundColor: C.card,
     paddingHorizontal: S.lg,
@@ -525,8 +575,7 @@ export const st = StyleSheet.create({
   chipsDefilant: { marginHorizontal: -(S.lg + 2), flexGrow: 0 },
   chipsLigne: { gap: S.sm, paddingHorizontal: S.lg + 2 },
   chipsWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: S.sm },
-  tag: { backgroundColor: C.accentDark, borderRadius: R.pill, paddingHorizontal: 10, paddingVertical: 4 },
-  tagTxt: { color: C.accent, fontSize: 12, fontWeight: '700' },
+  tag: { color: C.accent, fontSize: 14, fontWeight: '600', fontVariant: ['tabular-nums'] },
   bouton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -563,15 +612,15 @@ export const st = StyleSheet.create({
     borderColor: C.border,
     paddingHorizontal: 14,
   },
-  rechercheInput: { flex: 1, color: C.text, fontSize: 16, paddingVertical: 13 },
+  // Le cadre entier se colore à la saisie : pas de second contour autour du texte.
+  rechercheInput: { outlineStyle: 'none' as 'solid', flex: 1, color: C.text, fontSize: 16, paddingVertical: 13 },
   ligne: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: S.md,
     paddingVertical: S.md + 2,
-    borderBottomWidth: 1,
-    borderBottomColor: C.border,
   },
+  rang: { borderBottomWidth: 1, borderBottomColor: C.border },
   liste: { borderTopWidth: 1, borderTopColor: C.border },
   visuel: { width: 40, alignItems: 'center', justifyContent: 'center', textAlign: 'center' },
   monogramme: { color: C.accent, fontFamily: F.display, fontSize: 20 },
@@ -581,13 +630,4 @@ export const st = StyleSheet.create({
   depliantTitre: { color: C.text, fontSize: 16, fontWeight: '700', flex: 1 },
   depliantCorps: { paddingBottom: S.lg + 2, gap: S.md },
   rubriqueTitre: { color: C.accent, fontSize: 15, fontWeight: '700' },
-  hero: {
-    backgroundColor: C.accent,
-    borderRadius: R.lg,
-    padding: S.xl,
-    gap: S.sm,
-  },
-  heroSur: { color: '#F6E3E8', fontSize: 14 },
-  heroTitre: { color: '#FFFFFF', fontFamily: F.display, fontSize: 32, lineHeight: 38 },
-  heroTexte: { color: '#F6E3E8', fontSize: 15, lineHeight: 22 },
 });

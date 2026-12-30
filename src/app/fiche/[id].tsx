@@ -2,7 +2,6 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { View } from 'react-native';
 
 import { BoutonPdf } from '../../components/BoutonPdf';
-import { EnteteScene } from '../../components/EnteteScene';
 import { FicheView } from '../../components/FicheView';
 import { Bouton, Card, P, Page, confirmer } from '../../components/ui';
 import { FICHE_PAR_ID } from '../../data/tousCocktails';
@@ -45,7 +44,6 @@ export default function MaFiche() {
           <BoutonPdf label="PDF" exporter={() => exporterFiche(fiche)} />
         </View>
       }>
-      <EnteteScene />
       <FicheView fiche={fiche} />
       {base ? <P muted>Revisite du {base.source === 'socle' ? 'cocktail de référence' : 'classique IBA'} {base.nom}.</P> : null}
       <View style={{ flexDirection: 'row', gap: S.sm }}>

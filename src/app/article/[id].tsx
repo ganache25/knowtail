@@ -1,5 +1,6 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { SchemaAlambic, SchemaColonne } from '../../components/Illustrations';
+import { PageAcides } from '../../components/PageAcides';
 import { Card, GrandTitre, P, Page, Rubriques, Titre } from '../../components/ui';
 import { Frise } from '../../components/visuels';
 import { FRISE_BAR } from '../../data/cultureBar';
@@ -19,9 +20,10 @@ export default function ArticleBases() {
     );
   }
 
+  if (a.id === 'acides') return <PageAcides />;
+
   return (
     <Page>
-      <Stack.Screen options={{ title: '' }} />
       <GrandTitre sousTitre={a.accroche}>{a.titre}</GrandTitre>
       {a.id === 'fabrication' ? (
         <>

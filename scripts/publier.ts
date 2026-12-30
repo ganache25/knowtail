@@ -9,7 +9,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { ALCOOLS } from '../src/data/alcools';
+import { ACIDES } from '../src/data/acides';
+import { ALCOOLS, ARTICLES } from '../src/data/alcools';
 import { TOUS_COCKTAILS } from '../src/data/tousCocktails';
 import { infosPage, REDIRECTIONS, ROUTES_PUBLIQUES, titreComplet } from '../src/lib/titres';
 
@@ -34,6 +35,11 @@ function texteDe(route: string): string {
   if (c) {
     const ing = c.ingredients.map((i) => `<li>${i.qte == null ? '' : `${String(i.qte).replace('.', ',')} ${i.unite} `}${e(i.nom)}</li>`).join('');
     return `<p>${e(c.historique)}</p><ul>${ing}</ul><ol>${c.technique.map((t) => `<li>${e(t)}</li>`).join('')}</ol>`;
+  }
+  const art = type === 'article' ? ARTICLES.find((x) => x.id === id) : undefined;
+  if (art) {
+    const fiches = id === 'acides' ? ACIDES.map((x) => ({ titre: `${x.nom} (${x.code})`, texte: `${x.accroche} ${x.gout} ${x.auBar}` })) : [];
+    return [...art.sections, ...fiches].map((x) => `<h2>${e(x.titre)}</h2><p>${e(x.texte)}</p>`).join('');
   }
   const a = type === 'alcool' ? ALCOOLS.find((x) => x.id === id) : undefined;
   return a ? a.histoire.map((t) => `<p>${e(t)}</p>`).join('') : '';

@@ -27,6 +27,10 @@ const SOURCES: { nom: string; usage: string; url?: string }[] = [
     usage: 'Page « Maisons et marques » et questions du quiz, informations relevées en décembre 2026.',
   },
   {
+    nom: 'Punch, The Spirits Business, Diageo Bar Academy et « Liquid Intelligence » (Dave Arnold, 2014)',
+    usage: 'Repères de dosage de la page « Les acides ». Recettes à goûter et à ajuster selon les produits.',
+  },
+  {
     nom: 'Natural Earth',
     usage: 'Contours des cartes, domaine public.',
     url: 'https://www.naturalearthdata.com',
@@ -64,7 +68,7 @@ export default function Credits() {
         </P>
       </Card>
 
-      <Depliant titre="Photos" icone="images">
+      <Depliant titre="Photos">
         <P muted>
           Photos de Wikimedia Commons, sous licences libres, réduites pour le site. Celles sous licence « partage dans
           les mêmes conditions » restent diffusées sous leur licence d’origine. Touchez une ligne pour ouvrir la page

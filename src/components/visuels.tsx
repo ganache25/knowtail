@@ -1,44 +1,19 @@
-// Schémas construits en vues natives : frise chronologique, flux d'étapes, barre de proportions.
+// Schémas construits en vues natives : frise chronologique, barre de proportions.
 
-import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 
 import type { Ingredient } from '../data/types';
-import { C, R, S } from '../theme';
-import { Apparition } from './ui';
+import { C, F, S } from '../theme';
 
 export function Frise({ dates }: { dates: [string, string][] }) {
   return (
     <View>
       {dates.map(([an, texte], k) => (
-        <Apparition key={an + texte} delai={Math.min(k, 8) * 70} style={s.friseLigne}>
-          <View style={s.friseRail}>
-            <View style={s.frisePoint} />
-            {k < dates.length - 1 ? <View style={s.friseTrait} /> : null}
-          </View>
-          <View style={s.friseCorps}>
-            <Text style={s.friseAn}>{an}</Text>
-            <Text style={s.friseTexte}>{texte}</Text>
-          </View>
-        </Apparition>
-      ))}
-    </View>
-  );
-}
-
-/** Étapes d'élaboration reliées par des flèches. */
-export function Flux({ etapes }: { etapes: string[] }) {
-  return (
-    <View style={s.flux}>
-      {etapes.map((e, k) => (
-        <Apparition key={e} delai={k * 90} style={s.fluxItem}>
-          <View style={s.fluxBoite}>
-            <Text style={s.fluxNum}>{k + 1}</Text>
-            <Text style={s.fluxTxt}>{e}</Text>
-          </View>
-          {k < etapes.length - 1 ? <Ionicons name="arrow-forward" size={14} color={C.accent} /> : null}
-        </Apparition>
+        <View key={an + texte} style={[s.friseLigne, k === dates.length - 1 && { borderBottomWidth: 0 }]}>
+          <Text style={s.friseAn}>{an}</Text>
+          <Text style={s.friseTexte}>{texte}</Text>
+        </View>
       ))}
     </View>
   );
@@ -87,30 +62,13 @@ export function Proportions({ ingredients }: { ingredients: Ingredient[] }) {
 }
 
 const s = StyleSheet.create({
-  friseLigne: { flexDirection: 'row', gap: S.md },
-  friseRail: { width: 14, alignItems: 'center' },
-  frisePoint: { width: 14, height: 14, borderRadius: 7, backgroundColor: C.accent, borderWidth: 3, borderColor: C.accentDark, marginTop: 3 },
-  friseTrait: { flex: 1, width: 2, backgroundColor: C.accentDark },
-  friseCorps: { flex: 1, paddingBottom: S.lg, gap: 2 },
-  friseAn: { color: C.accent, fontSize: 15, fontWeight: '800' },
-  friseTexte: { color: C.text, fontSize: 15, lineHeight: 21 },
-  flux: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, rowGap: S.sm },
-  fluxItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  fluxBoite: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: C.accentDark,
-    borderRadius: R.sm,
-    paddingVertical: 7,
-    paddingHorizontal: 10,
-  },
-  fluxNum: { color: C.onAccent, backgroundColor: C.accent, width: 18, height: 18, borderRadius: 9, textAlign: 'center', fontSize: 11, fontWeight: '700', lineHeight: 18, overflow: 'hidden' },
-  fluxTxt: { color: C.accentDeep, fontSize: 13, fontWeight: '600' },
-  barre: { height: 18, borderRadius: 9, backgroundColor: C.cardAlt, overflow: 'hidden' },
-  barreContenu: { height: 18, flexDirection: 'row' },
+  friseLigne: { flexDirection: 'row', alignItems: 'baseline', gap: S.md, paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: C.border },
+  friseAn: { color: C.accent, fontFamily: F.display, fontSize: 17, lineHeight: 22, width: 92 },
+  friseTexte: { color: C.text, fontSize: 15, lineHeight: 21, flex: 1 },
+  barre: { height: 14, borderRadius: 2, backgroundColor: C.cardAlt, overflow: 'hidden' },
+  barreContenu: { height: 14, flexDirection: 'row' },
   legende: { flexDirection: 'row', flexWrap: 'wrap', columnGap: S.md, rowGap: 6 },
   legendeItem: { maxWidth: '100%', flexDirection: 'row', alignItems: 'center', gap: 6 },
-  pastille: { width: 10, height: 10, borderRadius: 5 },
+  pastille: { width: 10, height: 10, borderRadius: 2 },
   legendeTxt: { flexShrink: 1, color: C.muted, fontSize: 12 },
 });

@@ -3,6 +3,7 @@
 // réglementation européenne sur les boissons spiritueuses (règlement UE 2019/787) ou des cahiers
 // des charges des appellations concernées.
 
+import { NOTIONS_ACIDES } from './acides';
 import { NOUVEAUX_2 } from './alcoolsNouveaux';
 import { NOUVEAUX, PLUS, type Plus } from './alcoolsPlus';
 import { SAVOIR, type Savoir } from './alcoolsSavoir';
@@ -1007,5 +1008,14 @@ export const ARTICLES: Article[] = [
     ],
   },
 ];
+
+/** Texte de la page « Les acides » ; les fiches et les dosages sont dans data/acides.ts. */
+ARTICLES.push({
+  id: 'acides',
+  icone: 'water',
+  titre: 'Les acides',
+  accroche: 'Citrique, malique, tartrique, lactique… Leur goût, leur rôle au bar et leur dosage.',
+  sections: NOTIONS_ACIDES,
+});
 
 export const ARTICLE_PAR_ID: Record<string, Article> = Object.fromEntries(ARTICLES.map((a) => [a.id, a]));
