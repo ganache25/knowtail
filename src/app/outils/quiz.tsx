@@ -1,11 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
 
 import { Apparition, Bouton, Card, Chips, GrandTitre, Ligne, Liste, P, Page, Tag, Titre, Touche } from '../../components/ui';
 import { THEMES, genererQuiz, type Question, type Theme } from '../../lib/quiz';
 import { C, F, R, S } from '../../theme';
+import { Text } from '../../components/Texte';
 
 const NOMBRES = ['10', '20', '30', '50'];
 

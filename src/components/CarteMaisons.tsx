@@ -2,7 +2,7 @@
 // un onglet par zone, repères numérotés cliquables et fiche de la maison sélectionnée.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Circle, G, Path, Rect, Text as T } from 'react-native-svg';
 
 import type { Maison } from '../data/maisons';
@@ -10,6 +10,7 @@ import monde from '../data/monde.json';
 import { C, F, R, S } from '../theme';
 import { vibrer } from './fx';
 import { Apparition, Chips, Touche } from './ui';
+import { Text } from './Texte';
 
 type Pays = { b: number[]; a: number[][] };
 const PAYS = monde as Pays[];
@@ -250,7 +251,7 @@ export function CarteMaisons({ maisons }: { maisons: Maison[] }) {
               <Text style={s.numTxt}>{choix + 1}</Text>
             </View>
             <View style={{ flex: 1, gap: 1 }}>
-              <Text style={s.nom}>{actif.nom}</Text>
+              <Text style={s.nom} nomPropre>{actif.nom}</Text>
               <Text style={s.lieu}>
                 {actif.lieu} · {actif.depuis}
               </Text>

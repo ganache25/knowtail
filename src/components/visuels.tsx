@@ -1,10 +1,11 @@
 // Schémas construits en vues natives : frise chronologique, barre de proportions.
 
 import { useEffect, useRef } from 'react';
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, StyleSheet, View } from 'react-native';
 
 import type { Ingredient } from '../data/types';
 import { C, F, S } from '../theme';
+import { Text } from './Texte';
 
 export function Frise({ dates }: { dates: [string, string][] }) {
   return (

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Card, Depliant, Etapes, GrandTitre, P, Page, Recherche, Rubriques, Titre } from '../components/ui';
 import {
@@ -15,6 +15,7 @@ import {
 import { Triangle3S } from '../components/Illustrations';
 import { normaliser } from '../lib/texte';
 import { C, S } from '../theme';
+import { Text } from '../components/Texte';
 
 export default function Guide() {
   const [q, setQ] = useState('');

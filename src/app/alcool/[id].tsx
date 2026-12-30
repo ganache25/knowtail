@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 
 import { CreditPhoto } from '../../components/FicheView';
 import { AbfView } from '../../components/AbfView';
@@ -14,6 +14,7 @@ import { MAISONS_CARTE } from '../../data/maisonsPlus';
 import { PHOTOS } from '../../data/photos';
 import { NIVEAUX, choisirNiveauDetail, useNiveauDetail, type NiveauDetail } from '../../lib/store';
 import { C, R, S } from '../../theme';
+import { Text } from '../../components/Texte';
 
 export default function FicheAlcool() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -109,7 +110,7 @@ export default function FicheAlcool() {
           <Titre>Dans le socle</Titre>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: S.sm }}>
             {a.cocktails.map((cid) => (
-              <Chip key={cid} label={COCKTAIL_PAR_ID[cid].nom} onPress={() => router.push(`/cocktail/${cid}`)} />
+              <Chip key={cid} nomPropre label={COCKTAIL_PAR_ID[cid].nom} onPress={() => router.push(`/cocktail/${cid}`)} />
             ))}
           </View>
         </Card>
@@ -202,7 +203,7 @@ export default function FicheAlcool() {
             {a.classiques.map((x) => {
               const fiche = TOUS_COCKTAILS.find((c) => c.nom.toLowerCase() === x.toLowerCase());
               return fiche ? (
-                <Chip key={x} label={x} onPress={() => router.push(`/cocktail/${fiche.id}`)} />
+                <Chip key={x} nomPropre label={x} onPress={() => router.push(`/cocktail/${fiche.id}`)} />
               ) : (
                 <Text key={x} style={s.cite}>
                   {x}

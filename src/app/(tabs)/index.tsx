@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { vibrer } from '../../components/fx';
 import { Verre } from '../../components/Illustrations';
@@ -13,6 +13,7 @@ import { calculer, categorieDe } from '../../lib/calc';
 import { useFavoris } from '../../lib/store';
 import { normaliser } from '../../lib/texte';
 import { C, S } from '../../theme';
+import { Text } from '../../components/Texte';
 
 
 type Partie = 'socle' | 'hors';
@@ -149,6 +150,7 @@ export default function Socle() {
               <Ligne
                 key={c.id}
                 visuel={<Verre verre={c.verre} couleur={c.couleur} decor={c.decor} taille={42} />}
+                nomPropre
                 titre={c.nom}
                 sousTitre={c.descripteurs}
                 droite={<Text style={s.tav}>{c.tavOfficiel ?? Math.round(calculer(c.ingredients, c.ratio).tav)} %</Text>}

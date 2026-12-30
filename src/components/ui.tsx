@@ -9,7 +9,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   UIManager,
   useWindowDimensions,
@@ -23,6 +22,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { C, F, GRAND_ECRAN, LARGEUR, R, S } from '../theme';
 import { vibrer } from './fx';
+import { Text } from './Texte';
 
 /** Espaces insécables du français : « : ; ! ? » » % € » ne passent jamais seuls à la ligne. */
 export const fr = <T,>(x: T): T | string =>
@@ -188,8 +188,10 @@ export function Chip({
   actif,
   onPress,
   icone,
+  nomPropre,
 }: {
   label: string;
+  nomPropre?: boolean;
   actif?: boolean;
   onPress?: () => void;
   icone?: IconName;
@@ -197,7 +199,7 @@ export function Chip({
   return (
     <Touche onPress={onPress} selected={!!actif} style={[st.chip, actif && st.chipActif]}>
       {icone ? <Ionicons name={icone} size={14} color={actif ? C.onAccent : C.accent} /> : null}
-      <Text style={[st.chipTxt, actif && st.chipTxtActif]}>{label}</Text>
+      <Text style={[st.chipTxt, actif && st.chipTxtActif]} nomPropre={nomPropre}>{label}</Text>
     </Touche>
   );
 }
@@ -375,8 +377,11 @@ export function Ligne({
   onPress,
   delai,
   texteEntier,
+  nomPropre,
 }: {
   titre: string;
+  /** Titre laissé tel quel par la traduction du navigateur. */
+  nomPropre?: boolean;
   sousTitre?: string;
   droite?: ReactNode;
   /** Sans effet : les lignes n'affichent plus d'icône générique. */
@@ -395,7 +400,7 @@ export function Ligne({
         {visuel ? <View style={st.visuel}>{visuel}</View> : null}
         {!visuel && monogramme ? <Text style={[st.visuel, st.monogramme]}>{monogramme}</Text> : null}
         <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
-          <Text style={st.ligneTitre} numberOfLines={2}>
+          <Text style={st.ligneTitre} numberOfLines={2} nomPropre={nomPropre}>
             {titre}
           </Text>
           {sousTitre ? (

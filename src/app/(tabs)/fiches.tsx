@@ -66,6 +66,7 @@ export default function MesFiches() {
                   key={f.id}
                   delai={Math.min(k, 8) * 35}
                   visuel={<Verre verre={f.verre} couleur={f.couleur} garniture={f.garniture} taille={34} />}
+                  nomPropre={!!f.nom}
                   titre={f.nom || 'Sans nom'}
                   sousTitre={`${base ? `Revisite · ${base.nom} · ` : ''}${LIB_METHODE[f.methode]} · ${euro(c.coutMatiere)} HT`}
                   droite={<Tag>{Math.round(c.tav)} %</Tag>}

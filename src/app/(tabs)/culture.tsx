@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Bouteille, Outil, Triangle3S, Verre } from '../../components/Illustrations';
 import { fr, GrandTitre, Liste, Page, Touche } from '../../components/ui';
@@ -9,6 +9,7 @@ import { BARS, FIGURES, LIVRES } from '../../data/cultureBar';
 import { OUTILS, VERRERIE_DETAIL } from '../../data/materiel';
 import { SOCIETES } from '../../data/societes';
 import { C, F, S } from '../../theme';
+import { Text } from '../../components/Texte';
 
 function Rubrique({
   titre,

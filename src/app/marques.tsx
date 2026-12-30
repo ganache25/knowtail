@@ -1,12 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { LayoutAnimation, Pressable, StyleSheet, Text, View } from 'react-native';
+import { LayoutAnimation, Pressable, StyleSheet, View } from 'react-native';
 
 import { Bouteille } from '../components/Illustrations';
 import { Apparition, Card, Chips, GrandTitre, P, Page, Tag } from '../components/ui';
 import { Frise } from '../components/visuels';
 import { SOCIETES, type Societe } from '../data/societes';
 import { C, F, S } from '../theme';
+import { Text } from '../components/Texte';
 
 type Famille = 'tous' | 'spiritueux' | 'liqueurs' | 'softs' | 'equipement';
 
@@ -54,7 +55,7 @@ function FicheSociete({ p }: { p: Societe }) {
       <Pressable onPress={basculer} accessibilityRole="button" accessibilityState={{ expanded: ouvert }} style={{ gap: S.sm }}>
         <View style={s.tete}>
           <View style={{ flex: 1, gap: 2 }}>
-            <Text style={s.nom}>{p.nom}</Text>
+            <Text style={s.nom} nomPropre>{p.nom}</Text>
             <Text style={s.lieu}>{p.lieu}</Text>
           </View>
           <Ionicons name={ouvert ? 'chevron-up' : 'chevron-down'} size={18} color={C.accent} />

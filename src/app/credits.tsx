@@ -1,10 +1,11 @@
-import { Linking, StyleSheet, Text, View } from 'react-native';
+import { Linking, StyleSheet, View } from 'react-native';
 
 import { Card, Depliant, GrandTitre, P, Page, Titre, Touche } from '../components/ui';
 import { ALCOOL_PAR_ID } from '../data/alcools';
 import { COCKTAIL_PAR_ID } from '../data/cocktails';
 import { PHOTOS } from '../data/photos';
 import { C, S } from '../theme';
+import { Text } from '../components/Texte';
 
 const sujet = (cle: string) => (cle.startsWith('p-') ? ALCOOL_PAR_ID[cle.slice(2)]?.nom : COCKTAIL_PAR_ID[cle]?.nom) ?? cle;
 

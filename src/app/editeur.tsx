@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { Verre } from '../components/Illustrations';
 import { GrandTitre, Bouton, Card, Champ, ChampNombre, Chips, P, Page, Recherche, Titre, st } from '../components/ui';
@@ -21,6 +21,7 @@ import { calculer, euro, nombre, techniqueType } from '../lib/calc';
 import { appliquerMercuriale, enregistrerFiche, nouvelId, useFiches, useMercuriale } from '../lib/store';
 import { normaliser } from '../lib/texte';
 import { C, F, R, S } from '../theme';
+import { Text } from '../components/Texte';
 
 const vierge = (): Fiche => ({
   id: nouvelId(),

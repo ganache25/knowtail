@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Outil, Verre } from '../components/Illustrations';
 import { Card, Chip, Chips, GrandTitre, P, Page, Recherche, Rubriques, Tag, Titre } from '../components/ui';
@@ -8,6 +8,7 @@ import { COCKTAILS } from '../data/cocktails';
 import { ENTRETIEN, GROUPES_OUTILS, OUTILS, VERRERIE_DETAIL } from '../data/materiel';
 import { normaliser } from '../lib/texte';
 import { C, F, S } from '../theme';
+import { Text } from '../components/Texte';
 
 type Vue = 'outils' | 'verres';
 
@@ -91,7 +92,7 @@ export default function Materiel() {
                       {cocktails.length ? (
                         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: S.sm }}>
                           {cocktails.map((c) => (
-                            <Chip key={c.id} label={c.nom} onPress={() => router.push(`/cocktail/${c.id}`)} />
+                            <Chip key={c.id} nomPropre label={c.nom} onPress={() => router.push(`/cocktail/${c.id}`)} />
                           ))}
                         </View>
                       ) : null}

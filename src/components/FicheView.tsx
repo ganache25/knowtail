@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Image, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { LIB_CATEGORIE, LIB_GLACE, LIB_METHODE, LIB_TYPE, type Fiche, type Ingredient } from '../data/types';
 import { allergenes } from '../lib/allergenes';
@@ -11,6 +11,7 @@ import { MethodeAnimee } from './MethodeAnimee';
 import { Verre } from './Illustrations';
 import { Card, ChampNombre, Chip, P, Titre } from './ui';
 import { Proportions } from './visuels';
+import { Text } from './Texte';
 
 /** Quantité multipliée pour une préparation en nombre : passe en litres au-delà de 1 000 ml. */
 function quantiteBatch(i: Ingredient, n: number): string {
@@ -167,7 +168,7 @@ export function FicheView({ fiche }: { fiche: Fiche }) {
           <Titre>Variantes</Titre>
           {fiche.variantes.map((v) => (
             <View key={v.nom} style={{ gap: 2 }}>
-              <Text style={s.varNom}>{v.nom}</Text>
+              <Text style={s.varNom} nomPropre>{v.nom}</Text>
               <P>{v.texte}</P>
             </View>
           ))}
@@ -235,7 +236,7 @@ export function FicheView({ fiche }: { fiche: Fiche }) {
   const titre = (
     <View style={{ gap: S.xs }}>
       {origine ? <Text style={s.origine}>{origine}</Text> : null}
-      <Text style={[s.nom, grand && { fontSize: 64, lineHeight: 70 }, nomSeul && fiche.nom.length > 16 && { fontSize: 34, lineHeight: 39 }]}>{fiche.nom}</Text>
+      <Text style={[s.nom, grand && { fontSize: 64, lineHeight: 70 }, nomSeul && fiche.nom.length > 16 && { fontSize: 34, lineHeight: 39 }]} nomPropre>{fiche.nom}</Text>
     </View>
   );
 

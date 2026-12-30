@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Bouton, Card, Champ, ChampNombre, Chips, GrandTitre, P, Page, Recherche, Titre, confirmer } from '../../components/ui';
 import { FAMILLES_PRODUITS, PRODUIT_PAR_ID, type Produit } from '../../data/produits';
@@ -14,6 +14,7 @@ import {
 } from '../../lib/store';
 import { normaliser } from '../../lib/texte';
 import { C, S } from '../../theme';
+import { Text } from '../../components/Texte';
 
 function LigneProduit({ p, modifie, perso }: { p: Produit; modifie: boolean; perso: boolean }) {
   const estMl = p.unite === 'ml';

@@ -1,11 +1,12 @@
 // Page « Les acides » : une fiche par acide, acidité des jus, préparations dosées et règles de sécurité.
 
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ACIDES, ACIDE_PAR_ID, ACIDITE_JUS, NOTIONS_ACIDES, PREPARATIONS, REGLES_ACIDES } from '../data/acides';
 import { C, F, S } from '../theme';
 import { Card, Chips, Colonnes, GrandTitre, P, Page, Paires, Rubriques, Titre, fr } from './ui';
+import { Text } from './Texte';
 
 export function PageAcides() {
   const router = useRouter();

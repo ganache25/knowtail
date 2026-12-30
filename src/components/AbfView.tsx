@@ -1,11 +1,12 @@
 // Fiche de l'ABF (classeur « Liste des produits », 2020) rattachée à un produit, transcrite depuis le
 // classeur : sections dépliantes, étapes numérotées, listes et tableaux.
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import abf from '../data/abf.json';
 import { C, F, S } from '../theme';
 import { Card, Depliant, P, Titre } from './ui';
+import { Text } from './Texte';
 
 type Bloc =
   | { t: 'p'; texte: string }

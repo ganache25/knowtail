@@ -2,11 +2,12 @@
 
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, useRouter } from 'expo-router';
-import { Pressable, StyleSheet, Text, useWindowDimensions } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions } from 'react-native';
 
 import { retour } from '../lib/navigation';
 import { C, LARGEUR, S } from '../theme';
 import type { IconName } from './ui';
+import { Text } from './Texte';
 
 /** Marge qui aligne la barre sur la colonne de contenu. */
 const useMarge = () => Math.max(S.lg + 2, (useWindowDimensions().width - LARGEUR) / 2);

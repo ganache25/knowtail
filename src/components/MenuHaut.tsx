@@ -1,9 +1,10 @@
 // Menu principal en haut de page, sur ordinateur. Sur téléphone, la barre d'onglets du bas le remplace.
 
 import { usePathname, useRouter } from 'expo-router';
-import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { C, F, GRAND_ECRAN, LARGEUR, S } from '../theme';
+import { Text } from './Texte';
 
 const ENTREES = [
   { l: 'Cocktails', v: '/', pages: /^\/($|cocktail\/)/ },
@@ -21,7 +22,7 @@ export function MenuHaut() {
     <View style={s.barre} role="navigation">
       <View style={s.colonne}>
         <Pressable onPress={() => router.navigate('/')} accessibilityRole="link" accessibilityLabel="Knowtail, accueil">
-          <Text style={s.marque}>Knowtail</Text>
+          <Text style={s.marque} nomPropre>Knowtail</Text>
         </Pressable>
         <View style={s.liens}>
           {ENTREES.map((e) => {
