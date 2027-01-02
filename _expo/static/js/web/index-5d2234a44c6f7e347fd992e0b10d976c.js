@@ -1,0 +1,2 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"Inter_700Bold",{enumerable:!0,get:function(){return t}});const t=r(d[0])},1040,[1041]);
+__d(function(e,o,t,s,f,c,d){"use strict";f.exports="/assets/node_modules/@expo-google-fonts/inter/700Bold/Inter_700Bold.6e237de4f1f413afa2fcc45c77ac343a.ttf"},1041,[]);
