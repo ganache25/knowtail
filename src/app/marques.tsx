@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { LayoutAnimation, Pressable, StyleSheet, View } from 'react-native';
 
 import { Bouteille } from '../components/Illustrations';
-import { Apparition, Card, Chips, GrandTitre, P, Page, Tag } from '../components/ui';
-import { Frise } from '../components/visuels';
-import { SOCIETES, type Societe } from '../data/societes';
+import { Apparition, Card, Chips, GrandTitre, P, Page, Tag } from '../components/interface/ui';
+import { Frise } from '../components/interface/visuels';
+import { SOCIETES, type Societe } from '../data/marques/societes';
 import { C, F, S } from '../theme';
-import { Text } from '../components/Texte';
+import { Text } from '../components/interface/Texte';
 
 type Famille = 'tous' | 'spiritueux' | 'liqueurs' | 'softs' | 'equipement';
 

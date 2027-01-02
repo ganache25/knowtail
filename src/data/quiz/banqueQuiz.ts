@@ -3,7 +3,7 @@
 // Mendeleïev, statut du Vermouth de Chambéry, amendement de fin de Prohibition, dates du Cosmopolitan et du
 // Gin Tonic, ville du Ritz) ne font l'objet d'aucune question.
 
-import { SOCIETES } from './societes';
+import { SOCIETES } from '../marques/societes';
 
 export type QuestionBanque = {
   /** Produit concerné (identifiant de fiche) ou « histoire ». */

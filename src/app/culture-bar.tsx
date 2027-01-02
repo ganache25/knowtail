@@ -1,11 +1,11 @@
 import { StyleSheet, View } from 'react-native';
 
 import { Verre } from '../components/Illustrations';
-import { Card, Depliant, Etapes, GrandTitre, P, Page, Rubriques, Tag, Titre } from '../components/ui';
-import { Frise } from '../components/visuels';
-import { BARS, BRIGADE, EPOQUES, FIGURES, FRISE_BAR, LIVRES, REPERES_METIER, SERVICE, TYPES_BARS } from '../data/cultureBar';
+import { Card, Depliant, Etapes, GrandTitre, P, Page, Rubriques, Tag, Titre } from '../components/interface/ui';
+import { Frise } from '../components/interface/visuels';
+import { BARS, BRIGADE, EPOQUES, FIGURES, FRISE_BAR, LIVRES, REPERES_METIER, SERVICE, TYPES_BARS } from '../data/culture/cultureBar';
 import { C, F, S } from '../theme';
-import { Text } from '../components/Texte';
+import { Text } from '../components/interface/Texte';
 
 export default function CultureBar() {
   return (

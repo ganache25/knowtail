@@ -3,8 +3,8 @@
 // liste officielle publiée sur iba-world.com (consultée en novembre 2026), traduites en français.
 // Les historiques et descripteurs sont rédigés pour l'application.
 
-import { PRODUIT_PAR_ID, type Unite } from './produits';
-import type { Fiche, Glace, Ingredient, Methode, TypeCocktail, Variante } from './types';
+import { PRODUIT_PAR_ID, type Unite } from './mercuriale';
+import type { Fiche, Glace, Ingredient, Methode, TypeCocktail, Variante } from '../types';
 
 const p = (id: string, qte: number | null, nom?: string): Ingredient => {
   const prod = PRODUIT_PAR_ID[id];

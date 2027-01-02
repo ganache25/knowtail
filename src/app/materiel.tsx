@@ -3,12 +3,12 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Outil, Verre } from '../components/Illustrations';
-import { Card, Chip, Chips, GrandTitre, P, Page, Recherche, Rubriques, Tag, Titre } from '../components/ui';
-import { COCKTAILS } from '../data/cocktails';
-import { ENTRETIEN, GROUPES_OUTILS, OUTILS, VERRERIE_DETAIL } from '../data/materiel';
+import { Card, Chip, Chips, GrandTitre, P, Page, Recherche, Rubriques, Tag, Titre } from '../components/interface/ui';
+import { COCKTAILS } from '../data/cocktails/cocktails';
+import { ENTRETIEN, GROUPES_OUTILS, OUTILS, VERRERIE_DETAIL } from '../data/culture/materiel';
 import { normaliser } from '../lib/texte';
 import { C, F, S } from '../theme';
-import { Text } from '../components/Texte';
+import { Text } from '../components/interface/Texte';
 
 type Vue = 'outils' | 'verres';
 

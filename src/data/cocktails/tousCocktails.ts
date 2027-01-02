@@ -2,7 +2,7 @@
 
 import { COCKTAILS } from './cocktails';
 import { COCKTAILS_HS } from './cocktailsHorsSocle';
-import type { Fiche } from './types';
+import type { Fiche } from '../types';
 
 export const TOUS_COCKTAILS: Fiche[] = [...COCKTAILS, ...COCKTAILS_HS];
 

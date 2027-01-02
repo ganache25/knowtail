@@ -3,8 +3,8 @@
 // contemporains de l'APEB. Recettes, historiques, techniques, variantes et TAV repris du document.
 // La méthode (pictogramme dans le document) est déduite de la technique décrite.
 
-import { PRODUIT_PAR_ID, type Unite } from './produits';
-import type { Categorie, Fiche, Glace, Ingredient, Methode, TypeCocktail, Variante } from './types';
+import { PRODUIT_PAR_ID, type Unite } from './mercuriale';
+import type { Categorie, Fiche, Glace, Ingredient, Methode, TypeCocktail, Variante } from '../types';
 
 const p = (id: string, qte: number | null, nom?: string): Ingredient => {
   const prod = PRODUIT_PAR_ID[id];

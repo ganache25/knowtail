@@ -4,8 +4,8 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { Platform, View } from 'react-native';
 
-import { BoutonRetour } from '../components/EnteteScene';
-import { MenuHaut } from '../components/MenuHaut';
+import { BoutonRetour } from '../components/interface/EnteteScene';
+import { MenuHaut } from '../components/interface/MenuHaut';
 import { compterVisite } from '../lib/mesure';
 import { infosPage, titreComplet } from '../lib/titres';
 import { C } from '../theme';

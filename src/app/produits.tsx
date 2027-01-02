@@ -3,10 +3,10 @@ import { useMemo, useState } from 'react';
 import { Image, View } from 'react-native';
 
 import { Bouteille } from '../components/Illustrations';
-import { Card, Chips, GrandTitre, Ligne, Liste, P, Page, Recherche, Titre } from '../components/ui';
-import { ACIDES } from '../data/acides';
-import { ALCOOLS, ARTICLES, FAMILLES_ALCOOLS } from '../data/alcools';
-import { PHOTOS } from '../data/photos';
+import { Card, Chips, GrandTitre, Ligne, Liste, P, Page, Recherche, Titre } from '../components/interface/ui';
+import { ACIDES } from '../data/produits/acides';
+import { ALCOOLS, ARTICLES, FAMILLES_ALCOOLS } from '../data/produits/alcools';
+import { PHOTOS } from '../data/produits/photos';
 import { NIVEAUX, choisirNiveauDetail, useNiveauDetail, type NiveauDetail } from '../lib/store';
 import { normaliser } from '../lib/texte';
 import { S } from '../theme';

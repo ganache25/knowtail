@@ -4,9 +4,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { Verre } from '../components/Illustrations';
-import { GrandTitre, Bouton, Card, Champ, ChampNombre, Chips, P, Page, Recherche, Titre, st } from '../components/ui';
-import { FICHE_PAR_ID } from '../data/tousCocktails';
-import { FAMILLES_PRODUITS, UNITES, type Produit } from '../data/produits';
+import { GrandTitre, Bouton, Card, Champ, ChampNombre, Chips, P, Page, Recherche, Titre, st } from '../components/interface/ui';
+import { FICHE_PAR_ID } from '../data/cocktails/tousCocktails';
+import { FAMILLES_PRODUITS, UNITES, type Produit } from '../data/cocktails/mercuriale';
 import {
   LIB_CATEGORIE,
   TEINTES_COCKTAIL,
@@ -21,7 +21,7 @@ import { calculer, euro, nombre, techniqueType } from '../lib/calc';
 import { appliquerMercuriale, enregistrerFiche, nouvelId, useFiches, useMercuriale } from '../lib/store';
 import { normaliser } from '../lib/texte';
 import { C, F, R, S } from '../theme';
-import { Text } from '../components/Texte';
+import { Text } from '../components/interface/Texte';
 
 const vierge = (): Fiche => ({
   id: nouvelId(),

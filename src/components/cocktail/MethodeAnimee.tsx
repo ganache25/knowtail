@@ -5,10 +5,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 
-import type { Fiche, Methode } from '../data/types';
-import { C, R, S } from '../theme';
-import { Bouteille, Outil, Verre } from './Illustrations';
-import { Text } from './Texte';
+import type { Fiche, Methode } from '../../data/types';
+import { C, R, S } from '../../theme';
+import { Bouteille, Outil, Verre } from '../Illustrations';
+import { Text } from '../interface/Texte';
 
 const DUREE = 7500;
 

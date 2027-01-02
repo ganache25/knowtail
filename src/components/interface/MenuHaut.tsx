@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from 'expo-router';
 import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 
-import { C, F, GRAND_ECRAN, LARGEUR, S } from '../theme';
+import { C, F, GRAND_ECRAN, LARGEUR, S } from '../../theme';
 import { Text } from './Texte';
 
 const ENTREES = [

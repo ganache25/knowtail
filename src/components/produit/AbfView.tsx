@@ -3,10 +3,10 @@
 
 import { StyleSheet, View } from 'react-native';
 
-import abf from '../data/abf.json';
-import { C, F, S } from '../theme';
-import { Card, Depliant, P, Titre } from './ui';
-import { Text } from './Texte';
+import abf from '../../data/produits/abf.json';
+import { C, F, S } from '../../theme';
+import { Card, Depliant, P, Titre } from '../interface/ui';
+import { Text } from '../interface/Texte';
 
 type Bloc =
   | { t: 'p'; texte: string }

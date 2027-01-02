@@ -2,18 +2,18 @@ import { useRouter } from 'expo-router';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { vibrer } from '../../components/fx';
+import { vibrer } from '../../lib/vibrer';
 import { Verre } from '../../components/Illustrations';
-import { Chips, GrandTitre, Ligne, Liste, P, Page, Recherche } from '../../components/ui';
-import { COCKTAILS } from '../../data/cocktails';
-import { CATEGORIES_IBA, COCKTAILS_HS, type CategorieIBA } from '../../data/cocktailsHorsSocle';
+import { Chips, GrandTitre, Ligne, Liste, P, Page, Recherche } from '../../components/interface/ui';
+import { COCKTAILS } from '../../data/cocktails/cocktails';
+import { CATEGORIES_IBA, COCKTAILS_HS, type CategorieIBA } from '../../data/cocktails/cocktailsHorsSocle';
 import type { Methode } from '../../data/types';
 import { BASES, basesDe, type Base } from '../../lib/bases';
 import { calculer, categorieDe } from '../../lib/calc';
 import { useFavoris } from '../../lib/store';
 import { normaliser } from '../../lib/texte';
 import { C, S } from '../../theme';
-import { Text } from '../../components/Texte';
+import { Text } from '../../components/interface/Texte';
 
 
 type Partie = 'socle' | 'hors';

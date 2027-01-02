@@ -2,8 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Bouton, Card, Champ, ChampNombre, Chips, GrandTitre, P, Page, Recherche, Titre, confirmer } from '../../components/ui';
-import { FAMILLES_PRODUITS, PRODUIT_PAR_ID, type Produit } from '../../data/produits';
+import { Bouton, Card, Champ, ChampNombre, Chips, GrandTitre, P, Page, Recherche, Titre, confirmer } from '../../components/interface/ui';
+import { FAMILLES_PRODUITS, PRODUIT_PAR_ID, type Produit } from '../../data/cocktails/mercuriale';
 import {
   ajouterProduit,
   majProduitPerso,
@@ -14,7 +14,7 @@ import {
 } from '../../lib/store';
 import { normaliser } from '../../lib/texte';
 import { C, S } from '../../theme';
-import { Text } from '../../components/Texte';
+import { Text } from '../../components/interface/Texte';
 
 function LigneProduit({ p, modifie, perso }: { p: Produit; modifie: boolean; perso: boolean }) {
   const estMl = p.unite === 'ml';

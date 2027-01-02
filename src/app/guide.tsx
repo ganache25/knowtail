@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Card, Depliant, Etapes, GrandTitre, P, Page, Recherche, Rubriques, Titre } from '../components/ui';
+import { Card, Depliant, Etapes, GrandTitre, P, Page, Recherche, Rubriques, Titre } from '../components/interface/ui';
 import {
   BONNES_PRATIQUES,
   CATEGORIES,
@@ -11,11 +11,11 @@ import {
   METHODES,
   TYPES,
   VERRERIE,
-} from '../data/guide';
+} from '../data/culture/guide';
 import { Triangle3S } from '../components/Illustrations';
 import { normaliser } from '../lib/texte';
 import { C, S } from '../theme';
-import { Text } from '../components/Texte';
+import { Text } from '../components/interface/Texte';
 
 export default function Guide() {
   const [q, setQ] = useState('');

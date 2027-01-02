@@ -3,8 +3,8 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 
-import type { Ingredient } from '../data/types';
-import { C, F, S } from '../theme';
+import type { Ingredient } from '../../data/types';
+import { C, F, S } from '../../theme';
 import { Text } from './Texte';
 
 export function Frise({ dates }: { dates: [string, string][] }) {

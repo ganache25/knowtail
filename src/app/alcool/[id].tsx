@@ -1,20 +1,20 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Image, StyleSheet, View } from 'react-native';
 
-import { CreditPhoto } from '../../components/FicheView';
-import { AbfView } from '../../components/AbfView';
-import { CarteMaisons } from '../../components/CarteMaisons';
+import { CreditPhoto } from '../../components/cocktail/FicheView';
+import { AbfView } from '../../components/produit/AbfView';
+import { CarteMaisons } from '../../components/produit/CarteMaisons';
 import { Bouteille } from '../../components/Illustrations';
-import { Frise } from '../../components/visuels';
-import { Card, Chip, Chips, Colonnes, Etapes, GrandTitre, P, Page, Paires, Rubriques, Tag, Titre, fr, useGrandEcran } from '../../components/ui';
-import { ALCOOL_PAR_ID } from '../../data/alcools';
-import { COCKTAIL_PAR_ID } from '../../data/cocktails';
-import { TOUS_COCKTAILS } from '../../data/tousCocktails';
-import { MAISONS_CARTE } from '../../data/maisonsPlus';
-import { PHOTOS } from '../../data/photos';
+import { Frise } from '../../components/interface/visuels';
+import { Card, Chip, Chips, Colonnes, Etapes, GrandTitre, P, Page, Paires, Rubriques, Tag, Titre, fr, useGrandEcran } from '../../components/interface/ui';
+import { ALCOOL_PAR_ID } from '../../data/produits/alcools';
+import { COCKTAIL_PAR_ID } from '../../data/cocktails/cocktails';
+import { TOUS_COCKTAILS } from '../../data/cocktails/tousCocktails';
+import { MAISONS_CARTE } from '../../data/marques/maisonsPlus';
+import { PHOTOS } from '../../data/produits/photos';
 import { NIVEAUX, choisirNiveauDetail, useNiveauDetail, type NiveauDetail } from '../../lib/store';
 import { C, R, S } from '../../theme';
-import { Text } from '../../components/Texte';
+import { Text } from '../../components/interface/Texte';
 
 export default function FicheAlcool() {
   const { id } = useLocalSearchParams<{ id: string }>();

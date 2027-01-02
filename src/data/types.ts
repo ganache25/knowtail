@@ -1,4 +1,4 @@
-import type { Unite } from './produits';
+import type { Unite } from './cocktails/mercuriale';
 
 export type Methode = 'shaker' | 'verre-melange' | 'direct';
 export type TypeCocktail = 'before' | 'after' | 'allday';

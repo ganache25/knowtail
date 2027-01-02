@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 
-import { PRODUITS, PRODUIT_PAR_ID, type Produit } from '../data/produits';
+import { PRODUITS, PRODUIT_PAR_ID, type Produit } from '../data/cocktails/mercuriale';
 import type { Fiche, Ingredient } from '../data/types';
 
 /** Petit magasin persistant : une valeur JSON par clé, relue au démarrage. */

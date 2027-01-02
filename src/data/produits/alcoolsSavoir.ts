@@ -1,7 +1,7 @@
 // Approfondissements des fiches « Culture produits » : dégustation, régions, lecture d'étiquette,
 // conservation, idées reçues et classiques associés. Contenu rédigé pour l'application.
 
-import type { Rubrique } from './guide';
+import type { Rubrique } from '../culture/guide';
 
 export type Savoir = {
   degustation?: { oeil: string; nez: string; bouche: string };

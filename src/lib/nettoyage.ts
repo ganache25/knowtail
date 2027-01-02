@@ -1,6 +1,6 @@
 // Contrôle des données lues dans un fichier de sauvegarde : il peut être abîmé ou venir de quelqu'un d'autre.
 
-import { UNITES, type Produit } from '../data/produits';
+import { UNITES, type Produit } from '../data/cocktails/mercuriale';
 import { LIB_GLACE, LIB_METHODE, LIB_TYPE, type Fiche } from '../data/types';
 import type { Mercuriale } from './store';
 

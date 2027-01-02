@@ -1,11 +1,11 @@
 // Questions générées automatiquement à partir des documents de référence :
-//   - les fiches ABF (data/abf.json) : étapes, tableaux, définitions, dates ;
+//   - les fiches ABF (data/produits/abf.json) : étapes, tableaux, définitions, dates ;
 //   - la frise de l'histoire du cocktail.
 // Chaque question garde toutes les mauvaises réponses possibles : le quiz en tire 3 au hasard à chaque partie,
 // si bien que les choix proposés changent d'une série à l'autre.
 
-import ABF_BRUT from '../data/abf.json';
-import type { QuestionBanque } from '../data/banqueQuiz';
+import ABF_BRUT from '../../data/produits/abf.json';
+import type { QuestionBanque } from '../../data/quiz/banqueQuiz';
 
 type Bloc = { t: string; texte?: string; n?: number; entete?: string[]; lignes?: string[][] };
 type FicheAbf = { sections: { titre: string; blocs: Bloc[] }[] };

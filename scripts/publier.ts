@@ -9,9 +9,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { ACIDES } from '../src/data/acides';
-import { ALCOOLS, ARTICLES } from '../src/data/alcools';
-import { TOUS_COCKTAILS } from '../src/data/tousCocktails';
+import { ACIDES } from '../src/data/produits/acides';
+import { ALCOOLS, ARTICLES } from '../src/data/produits/alcools';
+import { TOUS_COCKTAILS } from '../src/data/cocktails/tousCocktails';
 import { infosPage, REDIRECTIONS, ROUTES_PUBLIQUES, titreComplet } from '../src/lib/titres';
 
 const { expo } = JSON.parse(fs.readFileSync('app.json', 'utf8'));

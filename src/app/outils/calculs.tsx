@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Card, ChampNombre, Chips, GrandTitre, P, Page, Titre } from '../../components/ui';
+import { Card, ChampNombre, Chips, GrandTitre, P, Page, Titre } from '../../components/interface/ui';
 import { euro, nombre } from '../../lib/calc';
 import { C, S } from '../../theme';
-import { Text } from '../../components/Texte';
+import { Text } from '../../components/interface/Texte';
 
 type UniteVol = 'ml' | 'cl' | 'oz';
 const EN_ML: Record<UniteVol, number> = { ml: 1, cl: 10, oz: 29.5735 };

@@ -3,13 +3,13 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Bouteille, Outil, Triangle3S, Verre } from '../../components/Illustrations';
-import { fr, GrandTitre, Liste, Page, Touche } from '../../components/ui';
-import { ALCOOLS, ARTICLES } from '../../data/alcools';
-import { BARS, FIGURES, LIVRES } from '../../data/cultureBar';
-import { OUTILS, VERRERIE_DETAIL } from '../../data/materiel';
-import { SOCIETES } from '../../data/societes';
+import { fr, GrandTitre, Liste, Page, Touche } from '../../components/interface/ui';
+import { ALCOOLS, ARTICLES } from '../../data/produits/alcools';
+import { BARS, FIGURES, LIVRES } from '../../data/culture/cultureBar';
+import { OUTILS, VERRERIE_DETAIL } from '../../data/culture/materiel';
+import { SOCIETES } from '../../data/marques/societes';
 import { C, F, S } from '../../theme';
-import { Text } from '../../components/Texte';
+import { Text } from '../../components/interface/Texte';
 
 function Rubrique({
   titre,

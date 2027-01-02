@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 
-import { Bouton, Card, GrandTitre, P, Page } from '../components/ui';
+import { Bouton, Card, GrandTitre, P, Page } from '../components/interface/ui';
 
 export default function Introuvable() {
   const router = useRouter();

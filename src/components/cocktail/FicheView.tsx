@@ -1,17 +1,17 @@
 import { useState } from 'react';
 import { Image, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 
-import { LIB_CATEGORIE, LIB_GLACE, LIB_METHODE, LIB_TYPE, type Fiche, type Ingredient } from '../data/types';
-import { allergenes } from '../lib/allergenes';
-import { calculer, categorieDe, euro, libelleQuantite, nombre } from '../lib/calc';
-import { PHOTOS } from '../data/photos';
-import { choisirPhoto, photoDe, supprimerPhoto, usePhoto } from '../lib/photos';
-import { C, F, GRAND_ECRAN, R, S } from '../theme';
+import { LIB_CATEGORIE, LIB_GLACE, LIB_METHODE, LIB_TYPE, type Fiche, type Ingredient } from '../../data/types';
+import { allergenes } from '../../lib/allergenes';
+import { calculer, categorieDe, euro, libelleQuantite, nombre } from '../../lib/calc';
+import { PHOTOS } from '../../data/produits/photos';
+import { choisirPhoto, photoDe, supprimerPhoto, usePhoto } from '../../lib/photos';
+import { C, F, GRAND_ECRAN, R, S } from '../../theme';
 import { MethodeAnimee } from './MethodeAnimee';
-import { Verre } from './Illustrations';
-import { Card, ChampNombre, Chip, P, Titre } from './ui';
-import { Proportions } from './visuels';
-import { Text } from './Texte';
+import { Verre } from '../Illustrations';
+import { Card, ChampNombre, Chip, P, Titre } from '../interface/ui';
+import { Proportions } from '../interface/visuels';
+import { Text } from '../interface/Texte';
 
 /** Quantité multipliée pour une préparation en nombre : passe en litres au-delà de 1 000 ml. */
 function quantiteBatch(i: Ingredient, n: number): string {

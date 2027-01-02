@@ -4,8 +4,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { Stack, useRouter } from 'expo-router';
 import { Pressable, StyleSheet, useWindowDimensions } from 'react-native';
 
-import { retour } from '../lib/navigation';
-import { C, LARGEUR, S } from '../theme';
+import { retour } from '../../lib/navigation';
+import { C, LARGEUR, S } from '../../theme';
 import type { IconName } from './ui';
 import { Text } from './Texte';
 

@@ -3,10 +3,10 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
-import { ACIDES, ACIDE_PAR_ID, ACIDITE_JUS, NOTIONS_ACIDES, PREPARATIONS, REGLES_ACIDES } from '../data/acides';
-import { C, F, S } from '../theme';
-import { Card, Chips, Colonnes, GrandTitre, P, Page, Paires, Rubriques, Titre, fr } from './ui';
-import { Text } from './Texte';
+import { ACIDES, ACIDE_PAR_ID, ACIDITE_JUS, NOTIONS_ACIDES, PREPARATIONS, REGLES_ACIDES } from '../../data/produits/acides';
+import { C, F, S } from '../../theme';
+import { Card, Chips, Colonnes, GrandTitre, P, Page, Paires, Rubriques, Titre, fr } from '../interface/ui';
+import { Text } from '../interface/Texte';
 
 export function PageAcides() {
   const router = useRouter();

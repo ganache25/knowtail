@@ -1,8 +1,8 @@
 // Titre et description de chaque page du site : utilisés dans l'onglet du navigateur, par les moteurs de
 // recherche et dans les aperçus de lien (scripts/publier.ts).
 
-import { ALCOOLS, ARTICLES } from '../data/alcools';
-import { TOUS_COCKTAILS } from '../data/tousCocktails';
+import { ALCOOLS, ARTICLES } from '../data/produits/alcools';
+import { TOUS_COCKTAILS } from '../data/cocktails/tousCocktails';
 
 export type InfosPage = { titre: string; description: string };
 

@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 
-import { Card, GrandTitre, Ligne, Liste, P, Page } from '../../components/ui';
+import { Card, GrandTitre, Ligne, Liste, P, Page } from '../../components/interface/ui';
 import { useFiches, useMercuriale } from '../../lib/store';
 
 export default function Outils() {

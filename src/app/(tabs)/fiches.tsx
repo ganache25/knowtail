@@ -2,10 +2,10 @@ import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 
-import { BoutonPdf } from '../../components/BoutonPdf';
+import { BoutonPdf } from '../../components/cocktail/BoutonPdf';
 import { Verre } from '../../components/Illustrations';
-import { Bouton, Card, GrandTitre, Ligne, Liste, P, Page, Recherche, Tag, Titre } from '../../components/ui';
-import { FICHE_PAR_ID } from '../../data/tousCocktails';
+import { Bouton, Card, GrandTitre, Ligne, Liste, P, Page, Recherche, Tag, Titre } from '../../components/interface/ui';
+import { FICHE_PAR_ID } from '../../data/cocktails/tousCocktails';
 import { LIB_METHODE } from '../../data/types';
 import { calculer, euro } from '../../lib/calc';
 import { exporterCarte } from '../../lib/pdf';

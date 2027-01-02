@@ -1,10 +1,10 @@
 import { useLocalSearchParams } from 'expo-router';
 import { SchemaAlambic, SchemaColonne } from '../../components/Illustrations';
-import { PageAcides } from '../../components/PageAcides';
-import { Card, GrandTitre, P, Page, Rubriques, Titre } from '../../components/ui';
-import { Frise } from '../../components/visuels';
-import { FRISE_BAR } from '../../data/cultureBar';
-import { ARTICLE_PAR_ID } from '../../data/alcools';
+import { PageAcides } from '../../components/produit/PageAcides';
+import { Card, GrandTitre, P, Page, Rubriques, Titre } from '../../components/interface/ui';
+import { Frise } from '../../components/interface/visuels';
+import { FRISE_BAR } from '../../data/culture/cultureBar';
+import { ARTICLE_PAR_ID } from '../../data/produits/alcools';
 
 export default function ArticleBases() {
   const { id } = useLocalSearchParams<{ id: string }>();

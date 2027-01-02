@@ -5,12 +5,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Circle, G, Path, Rect, Text as T } from 'react-native-svg';
 
-import type { Maison } from '../data/maisons';
-import monde from '../data/monde.json';
-import { C, F, R, S } from '../theme';
-import { vibrer } from './fx';
-import { Apparition, Chips, Touche } from './ui';
-import { Text } from './Texte';
+import type { Maison } from '../../data/marques/maisons';
+import monde from '../../data/marques/monde.json';
+import { C, F, R, S } from '../../theme';
+import { vibrer } from '../../lib/vibrer';
+import { Apparition, Chips, Touche } from '../interface/ui';
+import { Text } from '../interface/Texte';
 
 type Pays = { b: number[]; a: number[][] };
 const PAYS = monde as Pays[];

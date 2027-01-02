@@ -20,8 +20,8 @@ import {
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { C, F, GRAND_ECRAN, LARGEUR, R, S } from '../theme';
-import { vibrer } from './fx';
+import { C, F, GRAND_ECRAN, LARGEUR, R, S } from '../../theme';
+import { vibrer } from '../../lib/vibrer';
 import { Text } from './Texte';
 
 /** Espaces insécables du français : « : ; ! ? » » % € » ne passent jamais seuls à la ligne. */

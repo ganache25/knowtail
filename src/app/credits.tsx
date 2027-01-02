@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 
-import { Bouton, Card, Depliant, GrandTitre, P, Page, Titre, Touche } from '../components/ui';
-import { ALCOOL_PAR_ID } from '../data/alcools';
-import { COCKTAIL_PAR_ID } from '../data/cocktails';
-import { PHOTOS } from '../data/photos';
+import { Bouton, Card, Depliant, GrandTitre, P, Page, Titre, Touche } from '../components/interface/ui';
+import { ALCOOL_PAR_ID } from '../data/produits/alcools';
+import { COCKTAIL_PAR_ID } from '../data/cocktails/cocktails';
+import { PHOTOS } from '../data/produits/photos';
 import { mesureRefusee, refuserMesure } from '../lib/mesure';
 import { C, S } from '../theme';
-import { Text } from '../components/Texte';
+import { Text } from '../components/interface/Texte';
 
 const sujet = (cle: string) => (cle.startsWith('p-') ? ALCOOL_PAR_ID[cle.slice(2)]?.nom : COCKTAIL_PAR_ID[cle]?.nom) ?? cle;
 

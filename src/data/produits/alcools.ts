@@ -7,7 +7,7 @@ import { NOTIONS_ACIDES } from './acides';
 import { NOUVEAUX_2 } from './alcoolsNouveaux';
 import { NOUVEAUX, PLUS, type Plus } from './alcoolsPlus';
 import { SAVOIR, type Savoir } from './alcoolsSavoir';
-import type { Rubrique } from './guide';
+import type { Rubrique } from '../culture/guide';
 
 export type Alcool = {
   id: string;
@@ -1009,7 +1009,7 @@ export const ARTICLES: Article[] = [
   },
 ];
 
-/** Texte de la page « Les acides » ; les fiches et les dosages sont dans data/acides.ts. */
+/** Texte de la page « Les acides » ; les fiches et les dosages sont dans acides.ts. */
 ARTICLES.push({
   id: 'acides',
   icone: 'water',

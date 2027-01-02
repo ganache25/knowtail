@@ -1,11 +1,11 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { View } from 'react-native';
 
-import { BoutonPdf } from '../../components/BoutonPdf';
-import { EnteteScene } from '../../components/EnteteScene';
-import { FicheView } from '../../components/FicheView';
-import { Bouton, Card, P, Page } from '../../components/ui';
-import { FICHE_PAR_ID } from '../../data/tousCocktails';
+import { BoutonPdf } from '../../components/cocktail/BoutonPdf';
+import { EnteteScene } from '../../components/interface/EnteteScene';
+import { FicheView } from '../../components/cocktail/FicheView';
+import { Bouton, Card, P, Page } from '../../components/interface/ui';
+import { FICHE_PAR_ID } from '../../data/cocktails/tousCocktails';
 import { exporterFiche } from '../../lib/pdf';
 import { basculerFavori, useFavoris } from '../../lib/store';
 import { S } from '../../theme';

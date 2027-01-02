@@ -1,8 +1,8 @@
 // Questions du thème « Marques » du quiz : celles rédigées pour chaque société,
 // plus des questions générées depuis leurs dates clés et leurs portefeuilles de marques.
 
-import { SOCIETES, SOURCE_SOCIETES } from '../data/societes';
-import type { QuestionBanque } from '../data/banqueQuiz';
+import { SOCIETES, SOURCE_SOCIETES } from '../../data/marques/societes';
+import type { QuestionBanque } from '../../data/quiz/banqueQuiz';
 
 const melange = <T,>(t: T[]) => [...t].sort(() => Math.random() - 0.5);
 const mots = (s: string) => s.toLowerCase().split(/[^a-zà-ÿ0-9]+/).filter((m) => m.length > 2);
